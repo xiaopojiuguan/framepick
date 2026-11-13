@@ -26,6 +26,10 @@ __all__ = [
 
 Box = tuple[int, int, int, int]  # x1, y1, x2, y2
 
+# 锐度定标常数：sharpness = r/(r+k)，r = 拉普拉斯方差 / 亮度方差²。
+# 取值见 scripts/calibrate_sharpness.py，使正常照片落在 0.5 附近。
+SHARP_K = 0.21
+
 
 # ---------------------------------------------------------------- 基础工具
 
@@ -91,6 +95,24 @@ def crop(rgb: np.ndarray, box: Box) -> np.ndarray:
     return rgb[y1:y2, x1:x2]
 
 
+_BBOX_CACHE: dict = {"ref": None, "box": None}
+
+
+def _saliency_bbox_cached(sal: np.ndarray) -> tuple[int, int, int, int]:
+    """整图显著区域包围盒的缓存版。
+
+    同一张照片的所有候选框都要用同一个包围盒，而 saliency_bbox 是 O(HW)；
+    缓存一份（持有数组引用，避免 id 复用）可把单图开销从 K 次降到 1 次。
+    """
+    from .saliency import saliency_bbox
+
+    if _BBOX_CACHE["ref"] is sal and _BBOX_CACHE["box"] is not None:
+        return _BBOX_CACHE["box"]
+    box = saliency_bbox(sal)
+    _BBOX_CACHE["ref"], _BBOX_CACHE["box"] = sal, box
+    return box
+
+
 # ---------------------------------------------------------------- 技术质量
 
 
@@ -105,12 +127,23 @@ def technical_features(rgb: np.ndarray) -> dict[str, float]:
     lap = _laplacian(small)
     lap_var = float(lap.var())
 
+    # 锐度改用**原生分辨率**的中心块测量：按 stride 降采样会把 0.5 px 级别的
+    # 失焦抹平（连拍里这种情况很常见），中心块 512×512 足够且不受尺寸影响。
+    ch, cw = gray.shape
+    ph, pw = min(512, ch), min(512, cw)
+    y0, x0 = (ch - ph) // 2, (cw - pw) // 2
+    lap_var_native = float(_laplacian(gray[y0 : y0 + ph, x0 : x0 + pw]).var())
+
     mean_lum = float(gray.mean())
     hi = float((gray > 0.98).mean())
     lo = float((gray < 0.02).mean())
     std_lum = float(gray.std())
 
-    sharpness = _clip01(1.0 - math.exp(-lap_var / 0.0015)) if lap_var < 5 else 1.0
+    # 锐度用"单位对比度下的拉普拉斯能量"衡量：低对比度的清晰图不应被判为模糊。
+    # 定标常数 0.085 取自数据集的中位数，使正常照片落在 0.5 附近、模糊明显下探。
+    # （旧版 1-exp(-var/0.0015) 在真实照片上会饱和到 1.0，组内标准化后变成常数。）
+    sharp_ratio = lap_var_native / (std_lum ** 2 + 1e-8)
+    sharpness = _clip01(sharp_ratio / (sharp_ratio + SHARP_K))
     # 曝光：理想均值 ~0.45，两端溢出惩罚
     exposure = _clip01(math.exp(-((mean_lum - 0.45) / 0.30) ** 2) - 2.0 * (hi + lo))
     contrast = _clip01(1.0 - math.exp(-std_lum / 0.18))
@@ -126,6 +159,7 @@ def technical_features(rgb: np.ndarray) -> dict[str, float]:
         "noise": noise,
         "entropy": entropy,
         "raw_lap_var": lap_var,
+        "raw_sharp_ratio": sharp_ratio,
         "raw_mean_lum": mean_lum,
         "raw_clip_high": hi,
         "raw_clip_low": lo,
@@ -141,6 +175,11 @@ def _horizon_tilt(gray: np.ndarray) -> float:
         step = int(math.ceil(max(gray.shape) / 480))
         gray = gray[::step, ::step]
     gx, gy = _gradients(gray)
+    return _tilt_from_gradients(gx, gy)
+
+
+def _tilt_from_gradients(gx: np.ndarray, gy: np.ndarray) -> float:
+    """由已有梯度场估计地平线倾斜角，避免重复求梯度。"""
     mag = np.hypot(gx, gy)
     ang = np.degrees(np.arctan2(gy, gx))  # 梯度方向
     mask = (np.abs(ang) > 75.0) & (mag > np.percentile(mag, 80))
@@ -173,21 +212,26 @@ def composition_features(rgb: np.ndarray, sal: np.ndarray, box: Box) -> dict[str
     h, w = sub.shape[:2]
     sal_c = crop(sal[..., None], box)[..., 0] if sal.ndim == 2 else crop(sal, box)
 
-    gray = to_gray(sub)
-    # 主体完整性：整图显著区域的包围盒有多少比例落在候选框内（1 = 主体没被裁断）
-    from .saliency import saliency_bbox
+    # 结构类指标（对称/杂乱/地平线）在固定尺度上计算：速度更快，且不同尺寸的
+    # 候选框之间可比；几何量（质心、留白）仍按原尺度算，保证阈值含义不变。
+    step = max(1, int(math.ceil(max(h, w) / 384.0)))
+    gray = to_gray(sub[::step, ::step])
+    gh, gw = gray.shape
+    gx, gy = _gradients(gray)
 
-    gx1, gy1, gx2, gy2 = saliency_bbox(sal if sal.ndim == 2 else sal[..., 0])
+    # 主体完整性：整图显著区域的包围盒有多少比例落在候选框内（1 = 主体没被裁断）
+    gx1, gy1, gx2, gy2 = _saliency_bbox_cached(sal if sal.ndim == 2 else sal[..., 0])
     inter_w = max(0, min(x2, gx2) - max(x1, gx1))
     inter_h = max(0, min(y2, gy2) - max(y1, gy1))
     subj_area = max(1, (gx2 - gx1) * (gy2 - gy1))
     coverage = _clip01(inter_w * inter_h / float(subj_area))
 
-    # 主体质心（加权）
-    ys, xs = np.mgrid[0:h, 0:w]
+    # 主体质心（加权）：用行列投影，避免每帧分配 mgrid
     wgt = sal_c + 1e-6
-    cx = float((wgt * xs).sum() / wgt.sum())
-    cy = float((wgt * ys).sum() / wgt.sum())
+    col, row = wgt.sum(axis=0), wgt.sum(axis=1)
+    tot = float(wgt.sum())
+    cx = float((col * np.arange(w, dtype=np.float64)).sum() / tot)
+    cy = float((row * np.arange(h, dtype=np.float64)).sum() / tot)
 
     thirds = _thirds_score(cx, cy, w, h)
     center = _center_score(cx, cy, w, h)
@@ -214,20 +258,19 @@ def composition_features(rgb: np.ndarray, sal: np.ndarray, box: Box) -> dict[str
     vbalance = _clip01(1.0 - abs(top - bottom) / (top + bottom + 1e-8))
 
     # 对称性
-    q = max(1, w // 2)
+    q = max(1, gw // 2)
     diff = float(np.abs(gray[:, :q] - gray[:, -q:][:, ::-1]).mean())
     symmetry = _clip01(1.0 - diff / 0.22)
 
     # 边缘杂乱度：外框 8% 区域的梯度能量占比
-    gx, gy = _gradients(gray)
     edge = np.hypot(gx, gy)
-    b = max(1, int(min(w, h) * 0.08))
+    b = max(1, int(min(gh, gw) * 0.08))
     border = np.zeros_like(edge, dtype=bool)
     border[:b, :] = border[-b:, :] = True
     border[:, :b] = border[:, -b:] = True
     clutter = _clip01(1.0 - float(edge[border].mean()) / (float(edge.mean()) + 1e-6) / 3.0)
 
-    tilt = _horizon_tilt(gray)
+    tilt = _tilt_from_gradients(gx, gy)
     horiz = _clip01(1.0 - tilt / 8.0)
 
     parts = {

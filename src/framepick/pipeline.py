@@ -25,6 +25,7 @@ from .explain import compose_reason
 from .features import candidate_features
 from .fusion import FusionWeights, fuse
 from .io_utils import IMAGE_EXTS, dhash, hamming, load_image, save_image
+from .relative import group_relative, rank_group
 from .saliency import saliency_map
 from .scorers.base import HeuristicScorer
 
@@ -64,12 +65,16 @@ class PhotoResult:
 
     def scores(self) -> dict[str, float]:
         f = self.features
-        return {
+        out = {
             "quality": round(float(f.get("quality", 0.0)), 3),
             "aesthetic": round(float(f.get("aesthetic", 0.0)), 3),
             "composition": round(float(f.get("composition", 0.0)), 3),
             "subject": round(float(f.get("subject", 0.0)), 3),
         }
+        for k in ("rel_lum", "rel_sharp", "rel_color"):
+            if k in f:
+                out[k] = round(float(f[k]), 3)
+        return out
 
     def as_dict(self) -> dict:
         return {
@@ -113,12 +118,16 @@ class FramePick:
         weights: FusionWeights | None = None,
         aesthetic_scorer=None,
         vlm=None,
+        ranker: dict | None = None,
     ):
         self.cfg = config or Config()
         self.weights = weights or FusionWeights()
         self.heuristic = HeuristicScorer()
         self.aesthetic_scorer = aesthetic_scorer
         self.vlm = vlm
+        # ranker = {"dims": [...], "w": [...], "gain": 2.0}；给了就用训练出来的
+        # 组内相对排序模型，否则退回手工权重 + z-score 的冷启动方案。
+        self.ranker = ranker
 
     # ---------------------------------------------------------------- 单图
     def _photo_candidates(self, rgb: np.ndarray, name: str) -> list[CandidateResult]:
@@ -182,11 +191,19 @@ class FramePick:
 
         # ---- 第二阶段：组内比较照片（相对化：只在这 N 张之间标准化）
         photo_list = [(nm, per_photo_best[nm]) for nm, _r, _s, _h in loaded]
-        photo_utils = fuse(
-            [c.features for _nm, c in photo_list],
-            self.weights,
-            mode=self.cfg.fusion_mode,
-        )
+        group_feats = [c.features for _nm, c in photo_list]
+        # 组内相对特征（曝光一致性 / 相对锐度 / 相对色彩），必须整组一起算
+        for f, rel in zip(group_feats, group_relative(group_feats)):
+            f.update(rel)
+        if self.ranker and self.ranker.get("w"):
+            photo_utils = rank_group(
+                group_feats,
+                self.ranker["dims"],
+                self.ranker["w"],
+                float(self.ranker.get("gain", 2.0)),
+            )
+        else:
+            photo_utils = fuse(group_feats, self.weights, mode=self.cfg.fusion_mode)
         for (nm, c), u in zip(photo_list, photo_utils):
             c.utility = float(u)
 
