@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">06 / 排序模型</text>
+  <text x="80" y="126" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">7 个参数的 Bradley-Terry</text>
+  <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="212" font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#4CC2FF">P(i≻j) = σ( wᵀ(z_i − z_j) )</text>
+  <text x="80" y="258" font-family="Consolas, 'Courier New', monospace" font-size="19" fill="#93A6B8">损失按质量差加权　ω = √(|Δq| / 20 + 0.5)</text>
+  <line x1="80" y1="284" x2="600" y2="284" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="322" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">训练样本</text>
+  <text x="240" y="322" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">84 组 · 2,352 个偏好对</text>
+  <text x="80" y="358" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">优化</text>
+  <text x="240" y="358" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">Adam　lr 0.06　L2 3e-3</text>
+  <text x="80" y="394" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">早停</text>
+  <text x="240" y="394" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">验证集 NDCG@3　patience 80</text>
+  <text x="80" y="430" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">收敛</text>
+  <text x="240" y="430" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">96 轮　用时 0.4 s</text>
+
+  <image href="../images/train_curve.png" x="650" y="190" width="550" height="275" preserveAspectRatio="xMidYMid meet"/>
+  <text x="925" y="496" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="18" fill="#93A6B8" text-anchor="middle">训练损失单调下降，验证 Top-1 在第 10 轮即稳定在 0.94</text>
+
+  <line x1="80" y1="496" x2="1200" y2="496" stroke="#22303D" stroke-width="1"/>
+  <text x="80" y="534" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="22" font-weight="700" fill="#E9F0F7">学到的权重说明了什么</text>
+  <text x="80" y="572" font-family="Consolas, 'Courier New', monospace" font-size="19" fill="#4CC2FF">rel_sharp 0.718　quality 0.515　aesthetic 0.344　composition −0.137</text>
+  <text x="80" y="610" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">rel_sharp 权重最大，符合“连拍里最先被淘汰的是糊片”；</text>
+  <text x="80" y="640" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#FFB020">构图与主体为负——同场景内它们几乎不变，是组内噪声。</text>
+
+  <text x="80" y="700" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="700" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">07</text>
+</svg>

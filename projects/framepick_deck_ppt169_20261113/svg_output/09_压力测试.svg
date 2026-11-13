@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">08 / 压力测试</text>
+  <text x="80" y="126" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">压力测试：亚像素差异下的失败</text>
+  <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
+
+  <image href="../images/final_demo_veryhard.jpg" x="96" y="176" width="356" height="399" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="96" y="176" width="356" height="399" fill="none" stroke="#22303D" stroke-width="1"/>
+  <text x="96" y="612" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="18" fill="#93A6B8">系统选 IMG_0007，真值 IMG_0006</text>
+  <text x="96" y="640" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="18" fill="#93A6B8">差别只有细微失焦与 4% 曝光</text>
+
+  <text x="520" y="216" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="56" font-weight="700" fill="#FFB020">0.600</text>
+  <text x="520" y="252" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">本文方法 · 压力测试 20 组</text>
+  <text x="520" y="286" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">对照：仅技术质量 0.400　·　随机 0.200</text>
+  <line x1="520" y1="312" x2="1200" y2="312" stroke="#22303D" stroke-width="1"/>
+
+  <use data-icon="tabler-filled/alert-triangle" x="520" y="340" width="26" height="26" fill="#FFB020"/>
+  <text x="560" y="362" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="24" font-weight="700" fill="#E9F0F7">亚像素级锐度不可分</text>
+  <text x="560" y="394" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">rel_sharp 被画面纹理多少干扰，而不是反映真实对焦</text>
+
+  <use data-icon="tabler-filled/alert-triangle" x="520" y="424" width="26" height="26" fill="#93A6B8"/>
+  <text x="560" y="446" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="24" font-weight="700" fill="#E9F0F7">过曝与“亮”混淆</text>
+  <text x="560" y="478" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">增益抬高亮度时，组内中位亮度参考也被带偏</text>
+
+  <use data-icon="tabler-filled/alert-triangle" x="520" y="508" width="26" height="26" fill="#93A6B8"/>
+  <text x="560" y="530" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="24" font-weight="700" fill="#E9F0F7">构图维度无效但仍在参与</text>
+  <text x="560" y="562" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">权重为负说明它在拖后腿，后续应做方差门控</text>
+
+  <rect x="520" y="590" width="680" height="70" fill="#182330" stroke="#22303D" stroke-width="1"/>
+  <text x="548" y="634" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">这一档才是真实连拍的常态：所以不把 easy 的 100% 当成结论。</text>
+
+  <text x="80" y="700" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="700" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">09</text>
+</svg>

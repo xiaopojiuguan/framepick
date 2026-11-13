@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">04 / 关键修正</text>
+  <text x="80" y="126" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">修正：锐度指标为什么必须先定标</text>
+  <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
+
+  <rect x="80" y="180" width="512" height="286" fill="#131C26" stroke="#22303D" stroke-width="1"/>
+  <use data-icon="tabler-filled/alert-triangle" x="112" y="206" width="30" height="30" fill="#FFB020"/>
+  <text x="156" y="230" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="26" font-weight="700" fill="#93A6B8">期中：饱和的映射</text>
+  <text x="112" y="300" font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#E9F0F7">1 − exp(−var / 0.0015)</text>
+  <line x1="112" y1="330" x2="560" y2="330" stroke="#22303D" stroke-width="1"/>
+  <text x="112" y="372" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">真实照片上 22% 直接饱和到 1.0，</text>
+  <text x="112" y="402" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">组内标准化之后变成常数——等于没有这个特征。</text>
+  <text x="112" y="444" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#FFB020">→ 这一项在组内不提供任何信息</text>
+
+  <rect x="688" y="180" width="512" height="286" fill="#182330" stroke="#4CC2FF" stroke-width="1"/>
+  <use data-icon="tabler-filled/scale" x="720" y="206" width="30" height="30" fill="#4CC2FF"/>
+  <text x="764" y="230" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="26" font-weight="700" fill="#E9F0F7">期末：带尺度的定标</text>
+  <text x="720" y="300" font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#4CC2FF">r / (r + k)　　k = 0.21</text>
+  <text x="720" y="340" font-family="Consolas, 'Courier New', monospace" font-size="20" fill="#93A6B8">r = Var(∇²I) / σ²　（原生分辨率 512×512 中心块）</text>
+  <line x1="720" y1="366" x2="1168" y2="366" stroke="#22303D" stroke-width="1"/>
+  <text x="720" y="404" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">k 由训练集中位数标定；饱和消失，</text>
+  <text x="720" y="434" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">r 在组内的相对差异被完整保留下来。</text>
+
+  <line x1="80" y1="502" x2="1200" y2="502" stroke="#22303D" stroke-width="1"/>
+  <text x="80" y="540" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="22" font-weight="700" fill="#E9F0F7">两个不能省的细节</text>
+
+  <text x="80" y="578" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">① 除以 σ²：让低对比度的清晰图不被误判成模糊</text>
+  <text x="80" y="610" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">② 用原生分辨率：降采样会把 0.5 px 失焦直接抹平</text>
+  <text x="700" y="594" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#FFB020">压力测试集实测：仅这一处改动，Top-1 从 0.35 → 0.60</text>
+
+  <text x="80" y="700" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="700" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">05</text>
+</svg>

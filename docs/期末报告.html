@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<title>智能选片 · 期末报告</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+@media screen {
+  body { width: 210mm; margin: 0 auto; padding: 18mm 16mm; background: #fff; }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Source Han Serif SC", "Songti SC", "SimSun", "Microsoft YaHei", serif;
+  font-size: 10.4pt; line-height: 1.82; color: #1b1b1b; margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+.cover { page-break-after: always; break-after: page; padding-top: 46mm; }
+.cover-tag { font-family: "Microsoft YaHei", sans-serif; font-size: 10pt; letter-spacing: 3px;
+  color: #2b6cb0; border-left: 3px solid #2b6cb0; padding-left: 10px; }
+.cover-title { font-family: "Microsoft YaHei", sans-serif; font-size: 40pt; margin: 24mm 0 6mm;
+  letter-spacing: 6px; font-weight: 700; color: #111827; }
+.cover-sub { font-size: 13pt; line-height: 1.9; color: #374151; }
+.cover-line { height: 2px; background: linear-gradient(90deg,#2b6cb0,#b45309); margin: 16mm 0 10mm; }
+.cover-table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+.cover-table th { width: 26%; text-align: left; background: none; border: none;
+  border-bottom: 1px solid #e5e7eb; color: #6b7280; font-weight: 400; padding: 7px 0; }
+.cover-table td { border-bottom: 1px solid #e5e7eb; padding: 7px 0; }
+.page-break { page-break-after: always; }
+
+h1 { font-family: "Microsoft YaHei", sans-serif; font-size: 19pt; color: #111827;
+  margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid #111827; }
+h2 { font-family: "Microsoft YaHei", sans-serif; font-size: 14pt; color: #111827;
+  margin: 26px 0 10px; padding-left: 9px; border-left: 4px solid #2b6cb0;
+  page-break-after: avoid; }
+h3 { font-family: "Microsoft YaHei", sans-serif; font-size: 11.6pt; color: #1f2937;
+  margin: 18px 0 6px; page-break-after: avoid; }
+h4 { font-family: "Microsoft YaHei", sans-serif; font-size: 10.6pt; margin: 14px 0 4px; }
+p { margin: 7px 0; text-align: justify; }
+ul, ol { margin: 7px 0 7px 4px; padding-left: 20px; }
+li { margin: 3px 0; }
+strong { color: #111827; }
+hr { border: none; border-top: 1px solid #e5e7eb; margin: 18px 0; }
+a { color: #2b6cb0; text-decoration: none; }
+
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 9.1pt;
+  font-family: "Microsoft YaHei", "Songti SC", sans-serif; page-break-inside: auto; }
+th { background: #eef2f7; color: #1f2937; font-weight: 600; text-align: left;
+  padding: 6px 8px; border: 1px solid #d5dde7; }
+td { padding: 6px 8px; border: 1px solid #e3e8ef; vertical-align: top; }
+tr { page-break-inside: avoid; }
+tbody tr:nth-child(even) { background: #fafbfd; }
+
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 9.2pt;
+  background: #f3f4f6; padding: 1px 4px; border-radius: 3px; color: #b91c1c; }
+pre { background: #0f172a; color: #e5e7eb; padding: 12px 14px; border-radius: 8px;
+  font-size: 8.8pt; line-height: 1.55; overflow-x: auto; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; font-size: 8.8pt; }
+
+.formula { font-family: "Cambria Math", "Times New Roman", serif; font-size: 12pt;
+  text-align: center; margin: 12px 0; padding: 10px; background: #f8fafc;
+  border-left: 3px solid #cbd5e1; color: #111827; }
+.formula sub, .formula sup { font-size: 70%; }
+.imath { font-family: "Cambria Math", "Times New Roman", serif; font-size: 10.6pt;
+  color: #0f172a; padding: 0 1px; }
+.imath sub, .imath sup { font-size: 70%; }
+
+blockquote { margin: 10px 0; padding: 9px 14px; background: #fffbeb;
+  border-left: 3px solid #f59e0b; color: #4b5563; font-size: 9.8pt; }
+
+svg { display: block; margin: 14px auto; width: 100%; max-width: 100%; height: auto; }
+img { max-width: 100%; height: auto; }
+.fig { margin: 14px 0 16px; page-break-inside: avoid; }
+.fig img { display: block; width: 100%; border: 1px solid #e5e7eb; border-radius: 4px; }
+.fig.p img { width: 72%; margin: 0 auto; }
+.fig.w img { width: 78%; margin: 0 auto; }
+.fig .cap { margin-top: 6px; font-size: 8.9pt; color: #4b5563; text-align: center;
+  font-family: "Microsoft YaHei", "Songti SC", sans-serif; line-height: 1.6; }
+</style></head>
+<body>
+<section class="cover">
+  <div class="cover-tag">机器视觉 · 2026 期末报告</div>
+  <h1 class="cover-title">智能选片</h1>
+  <div class="cover-sub">可训练排序 + 组内相对特征 + 可执行交付<br/>——从设计到可复现系统</div>
+  <div class="cover-line"></div>
+  <table class="cover-table">
+    <tr><th>项目名称</th><td>FramePick · 智能选片与取景框优化系统</td></tr>
+    <tr><th>课程</th><td>机器视觉（2026 秋季）</td></tr>
+    <tr><th>组长</th><td>蒋锦宏　202493006</td></tr>
+    <tr><th>组员</th><td>张满　202493002</td></tr>
+    <tr><th>组员</th><td>章丞轩　202493001</td></tr>
+    <tr><th>代码仓库</th><td>github.com/xiaopojiuguan/framepick</td></tr>
+    <tr><th>提交日期</th><td>2026 年 12 月</td></tr>
+  </table>
+</section>
+<h2>摘要</h2>
+<p>给定同一场景连拍的一组照片，选出最值得保留的一张，是摄影工作流里最耗人、也最考验审美判断的一步。本报告在期中方案的基础上完成了一套可运行、可复现的选片系统 FramePick：先用谱残差显著性生成候选取景框并做取景优化，再在<strong>组内</strong>用相对特征刻画"这张比同伴好多少"，最后用 Bradley-Terry 排序模型融合多路证据。期末相对期中的三处关键改动是：把"相对化"从融合层前移到<strong>特征层</strong>（曝光一致性、相对锐度、相对色彩），修正了锐度指标在真实照片上的<strong>饱和缺陷</strong>，并补上了可训练的排序权重与 GUI。</p>
+<p>在自建的 120 组连拍（960 张，真实照片合成）上训练与评测：测试集 Top-1 命中率 1.000、NDCG@3 0.844；在另一批 20 组"亚像素级细微差异"的压力测试集上 Top-1 为 0.600（随机 0.200，只用技术质量 0.400）。系统无神经网络权重，全部可训练参数仅 7 个，单张照片 CPU 处理约 1 s。</p>
+<h2>1 任务与目标</h2>
+<h3>1.1 任务定义</h3>
+<p>给定一组同场景连拍 <span class="imath">S=&#123;I<sub>1</sub>,…,I<sub>n</sub>&#125;</span>，输出组内排序 <span class="imath">π</span>，其中 <span class="imath">π<sub>1</sub></span> 即选片结果。系统还需给出该照片的最优取景框 <span class="imath">c<sup>*</sup></span> 与一句可读理由。</p>
+<div class="formula">(i<sup>*</sup>,c<sup>*</sup>)=argmax<sub>i, c∈ C(I<sub>i</sub>)</sub> U((I<sub>i</sub>,c);S)</div>
+
+<p>其中 <span class="imath"></span> 是候选框特征，<span class="imath">U(·;S)</span> 强调效用是<strong>相对于本组</strong> <span class="imath">S</span> 计算的。</p>
+<h3>1.2 评价指标</h3>
+<p>作业要求的两项指标是"选取图片的美感评分"和"与真值是否一致"。单看准确率会掩盖排序质量，因此我们同时报告四项：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top-1 命中率</td>
+<td>选出的一张是否就是真值最佳</td>
+<td>主指标，对齐作业要求</td>
+</tr>
+<tr>
+<td>NDCG@3</td>
+<td>以相关度 3/2/1/0 衡量前三名排序</td>
+<td>反映"次优是否也被排在前面"</td>
+</tr>
+<tr>
+<td>成对准确率</td>
+<td>任意两张谁更好判对的比例</td>
+<td>与组大小无关，便于横向比较</td>
+</tr>
+<tr>
+<td>选中图美感分</td>
+<td>选中张的美学分均值（含 Oracle 上界）</td>
+<td>对齐"美感评分"这一指标</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 与期中方案的三点差异</h3>
+<ol>
+<li><strong>相对化前移。</strong> 期中是"绝对特征 + 融合层做组内 z-score"；期末把相对量直接做成特征（<code>rel_lum</code> / <code>rel_sharp</code> / <code>rel_color</code>），因为绝对分数的非线性缺陷无法靠标准化补救。</li>
+<li><strong>修掉锐度饱和。</strong> 期中的锐度映射 <span class="imath">1-e<sup>-var/0.0015</sup></span> 在真实照片上几乎恒为 1，组内标准化后变成常数，等于没有这一维。期末改为"单位对比度下的拉普拉斯能量"并在<strong>原生分辨率</strong>中心块上计算。</li>
+<li><strong>可训练 + 可交付。</strong> 补上 Bradley-Terry 训练脚本、消融实验、桌面 GUI 与单文件可执行程序、批量选片接口。</li>
+</ol>
+<h2>2 相关工作</h2>
+<p><strong>图像美学评价（IAA）</strong> 分三代：手工特征 + SVM（AVA 时代）、CNN 回归分布（NIMA 输出 1–10 分的分布而非单点）、以及多尺度 Transformer（MUSIQ）与 CLIP 类无参考指标（CLIP-IQA、CLIPScore）。它们的共同前提是"给单张图打绝对分"，而这恰好是本任务最不可靠的部分。</p>
+<p><strong>偏好学习与排序学习</strong> 把问题从"打分"改成"比较"。Bradley-Terry 模型给出 <span class="imath">P(A≻ B)=σ(w<sup>ᵀ</sup>(<sub>A</sub>-<sub>B</sub>))</span>，RankNet 把同一思想做成 pairwise 损失；ATF（Chang et al., SIGGRAPH 2016）首次把"照片分诊"作为独立任务，指出同一场景的连拍在绝对美学分上高度趋同，必须建模相对偏好。这是本项目的方法主干。</p>
+<p><strong>课程指定文献的启发。</strong> CLIPScore（Hessel et al., EMNLP 2021）建立了"无参考、跨模态"的评价范式，我们在美学适配器里保留了同一条 CLIP 打分路径；PRIMEdit（Teodoro et al., TPAMI 2026）强调<strong>实例级</strong>定位与局部编辑，对应我们把优化限制在"主体所在取景框"而不是全图重绘；EditBoard（Chen et al., AAAI 2025）主张用多维基准替代单一分数，本报告的四项指标正是这一思路的直接应用。</p>
+<h2>3 方法</h2>
+<h3>3.1 总体流程</h3>
+<p>一组照片 → 预处理（EXIF 校正 / 长边归一化 / 去重）→ 候选框生成 → 图内选最优框（第一阶段）→ 组内相对特征 → 排序模型（第二阶段）→ 输出排序、取景框与理由。</p>
+<div class="fig">
+<img src="figures/real_candidates.jpg" alt="候选框生成"/>
+<div class="cap">图 1　真实照片上的候选框生成。左：原图与 Top-4 候选框（红为最优）；中：谱残差显著性；右：第一阶段选出的最优裁剪。</div>
+</div>
+
+<h3>3.2 候选取景框生成</h3>
+<p>三路合成：整图基线、7 种宽高比 × 4 档面积的网格滑窗、以及把显著性主体锚定到三分点/中心点的反解框。三路合并后按"显著性质量 + 构图先验 + 面积先验"排序，再做 IoU &gt; 0.88 的贪心抑制，保留 32 个。这样"教科书式构图"的框必然在候选集内，不必指望评价器自己发明构图。</p>
+<h3>3.3 单图特征</h3>
+<p>技术质量 6 项（锐度、曝光、对比度、色彩、噪声、信息熵）、构图 10 项（三分/居中、主体完整度、留白、主体占比、左右与上下平衡、对称性、边缘杂乱度、地平线倾斜）、显著性 1 项。</p>
+<p>期末修正了锐度的定标：</p>
+<div class="formula">sharpness=(r)/(r+k), r=(Var(∇<sup>2</sup> I<sub>patch</sub>))/(σ<sub>I</sub><sup>2</sup>+10<sup>-8</sup>), k=0.21</div>
+
+<p>其中 <span class="imath">I<sub>patch</sub></span> 是<strong>原生分辨率</strong>的 512×512 中心块。两个细节都很重要：除以 <span class="imath">σ<sub>I</sub><sup>2</sup></span> 让低对比度的清晰图不被误判为模糊；用原生分辨率而不是降采样，是因为按 stride 抽样会把 0.5 px 级别的失焦直接抹平（我们在压力测试集上实测到 Top-1 从 0.35 掉到 0.60 的差别源自这一处）。</p>
+<h3>3.4 组内相对特征（期末的核心改动）</h3>
+<p>对一组照片联合计算三个相对量：</p>
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>定义</th>
+<th>直觉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rel_lum</code></td>
+<td><span class="imath">exp(-((L<sub>i</sub>-median(L))/0.10)<sup>2</sup>)</span></td>
+<td>连拍里多数帧曝光是准的，中位亮度就是最稳的参考</td>
+</tr>
+<tr>
+<td><code>rel_sharp</code></td>
+<td><span class="imath">var<sub>i</sub>/max<sub>j</sub> var<sub>j</sub></span></td>
+<td>锐度相对本组最锐者</td>
+</tr>
+<tr>
+<td><code>rel_color</code></td>
+<td><span class="imath">C<sub>i</sub>/max<sub>j</sub> C<sub>j</sub></span></td>
+<td>色彩相对本组最鲜艳者</td>
+</tr>
+</tbody>
+</table>
+<p>为什么不能只靠绝对特征 + 组内标准化：标准化只是线性缩放，改变不了"整组偏暗时最暗的那张曝光分最高"这类<strong>非线性错位</strong>。把相对量做成特征，等于把先验直接编码进表示。</p>
+<h3>3.5 排序模型与训练</h3>
+<p>在 7 维特征（4 个基础分 + 3 个相对量）上做组内 z-score，再线性打分：</p>
+<div class="formula">P(i≻ j)=σ(w<sup>ᵀ</sup>(z<sub>i</sub>-z<sub>j</sub>)), 
+ L=-(Σ<sub>k</sub> ω<sub>k</sub>log P<sub>k</sub>)/(Σ<sub>k</sub> ω<sub>k</sub>)+λ‖w‖<sup>2</sup></div>
+
+<p>其中 <span class="imath">ω<sub>k</sub>=√(|Δ q|/20+0.5)</span> 按质量差加权，让"差得明显"的样本对占更大权重。</p>
+<p><strong>训练细节</strong>：训练 84 组、2,352 个偏好对；Adam，学习率 0.06，L2 = 3×10⁻³，batch = 全量，早停 patience = 80（按验证集 NDCG@3），实际 96 轮收敛，用时 0.4 s。学到的权重：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>quality</th>
+<th>aesthetic</th>
+<th>composition</th>
+<th>subject</th>
+<th>rel_lum</th>
+<th>rel_sharp</th>
+<th>rel_color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权重</td>
+<td>0.515</td>
+<td>0.344</td>
+<td>−0.137</td>
+<td>−0.120</td>
+<td>0.007</td>
+<td><strong>0.718</strong></td>
+<td>−0.031</td>
+</tr>
+</tbody>
+</table>
+<p>有两点值得说明：<code>rel_sharp</code> 权重最大，符合"连拍里最先被淘汰的是糊片"的经验；<code>composition</code> 与 <code>subject</code> 为负，说明在<strong>同一场景</strong>内构图与主体强度几乎不变化，它们更适合"跨场景比美"，而不是"组内选片"——这是个有用的负结果。</p>
+<h2>4 数据</h2>
+<h3>4.1 为什么自建</h3>
+<p>ATF 是唯一公开的真实连拍基准（5,953 组），但它只提供组内两两偏好的聚合结果，没有"哪一张最好"的逐张标签，体积也达数十 GB。在测试集 A/B 尚未发布的情况下，我们构造了一个<strong>受控验证集</strong>：用真实照片按手持连拍的物理规律合成序列，真值来自<strong>拍摄参数</strong>而不是我们自己的打分器，因此不存在"用打分器给打分器出题"的循环。</p>
+<h3>4.2 连拍合成模型</h3>
+<p>母图取自 Pexels（Pexels License，可免费使用），统一裁到 1000×750。每组 8 张，逐张施加：</p>
+<table>
+<thead>
+<tr>
+<th>退化项</th>
+<th>物理含义</th>
+<th>取值范围（按难度）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取景窗口平移/缩放</td>
+<td>手持构图漂移</td>
+<td>位移 0.4%~5%，缩放 0.94~1.04</td>
+</tr>
+<tr>
+<td>曝光增益</td>
+<td>自动曝光抖动</td>
+<td>±3% ~ ±38%</td>
+</tr>
+<tr>
+<td>白平衡偏移</td>
+<td>色温漂移</td>
+<td>±2%</td>
+</tr>
+<tr>
+<td>离焦 + 运动模糊</td>
+<td>对焦失败、快门过慢</td>
+<td>0.25 ~ 4.5 px</td>
+</tr>
+<tr>
+<td>噪声 + JPEG 重编码</td>
+<td>高感光与机内压缩</td>
+<td>σ = 0.0008 ~ 0.022</td>
+</tr>
+</tbody>
+</table>
+<p>质量分由退化参数解析计算：<span class="imath">q=100-34-26·|log g|-12-…</span>，组内 <span class="imath">q</span> 最高者即真值，其余按分位给相关度 3/2/1/0。</p>
+<h3>4.3 规模与划分</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>组数 / 图片数</td>
+<td>120 组 / 960 张</td>
+</tr>
+<tr>
+<td>难度分布</td>
+<td>easy 40 / medium 40 / hard 40</td>
+</tr>
+<tr>
+<td>训练 / 验证 / 测试</td>
+<td>84 / 18 / 18 组（<strong>按母图划分</strong>，同场景不跨集）</td>
+</tr>
+<tr>
+<td>压力测试集</td>
+<td>20 组 / 160 张（全新母图，退化幅度约为 hard 档的 1/3，不参与训练）</td>
+</tr>
+</tbody>
+</table>
+<p>组级划分而不是张级划分，是为了避免同一场景的不同退化版本同时出现在训练与测试里造成泄漏。</p>
+<h2>5 实验</h2>
+<h3>5.1 主结果</h3>
+<p>测试集（18 组 / 144 张）：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>Top-1</th>
+<th>NDCG@3</th>
+<th>成对准确率</th>
+<th>选中图美感分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随机基线</td>
+<td>0.222</td>
+<td>0.457</td>
+<td>0.530</td>
+<td>0.476</td>
+</tr>
+<tr>
+<td>仅技术质量</td>
+<td>0.944</td>
+<td>0.799</td>
+<td>0.702</td>
+<td>0.522</td>
+</tr>
+<tr>
+<td>仅美学分</td>
+<td>0.944</td>
+<td>0.776</td>
+<td>0.639</td>
+<td>0.522</td>
+</tr>
+<tr>
+<td>仅构图</td>
+<td>0.111</td>
+<td>0.395</td>
+<td>0.518</td>
+<td>0.471</td>
+</tr>
+<tr>
+<td>手工权重·绝对</td>
+<td>0.778</td>
+<td>0.732</td>
+<td>0.621</td>
+<td>0.521</td>
+</tr>
+<tr>
+<td>手工权重·组内标准化</td>
+<td>0.778</td>
+<td>0.757</td>
+<td>0.651</td>
+<td>0.520</td>
+</tr>
+<tr>
+<td>学习权重·绝对</td>
+<td>0.944</td>
+<td>0.862</td>
+<td>0.764</td>
+<td>0.515</td>
+</tr>
+<tr>
+<td><strong>本文方法（学习权重 + 组内标准化）</strong></td>
+<td><strong>1.000</strong></td>
+<td>0.844</td>
+<td>0.720</td>
+<td>0.521</td>
+</tr>
+<tr>
+<td>Oracle 上界</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>—</td>
+<td>0.521</td>
+</tr>
+</tbody>
+</table>
+<p>三个可以直接读出来的结论：</p>
+<ol>
+<li><strong>构图单独使用几乎等于乱猜</strong>（0.111，低于随机的 0.125）。因为同组照片的构图差异被"同一取景窗口"抹平了，这不代表构图特征无用，而是说明它不该被用作<strong>组内</strong>主证据。</li>
+<li><strong>手工权重的天花板很明显</strong>（0.778）。期中用的 0.30/0.26/0.30/0.14 是在没有数据时拍的，学出来的权重把质量与锐度抬到主导位置后，Top-1 提升 15 个点以上。</li>
+<li><strong>组内标准化的收益要看特征</strong>。在只有绝对特征时，标准化只把 NDCG 从 0.732 抬到 0.757；一旦特征本身已经相对化，标准化的边际收益就很小——这修正了期中"标准化是关键"的表述，更准确的说法是"<strong>相对化是关键，标准化只是它的一种粗糙实现</strong>"。</li>
+</ol>
+<div class="fig">
+<img src="figures/eval_bars.png" alt="消融对比"/>
+<div class="cap">图 2　测试集消融对比（18 组 / 144 张）。</div>
+</div>
+
+<h3>5.2 难度分层与压力测试</h3>
+<p>把测试集按构造难度拆开，再用一批全新母图的"亚像素级差异"组做压力测试：</p>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>组数</th>
+<th>本文方法 Top-1</th>
+<th>NDCG@3</th>
+<th>成对准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>easy</td>
+<td>3</td>
+<td>1.000</td>
+<td>0.806</td>
+<td>0.702</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10</td>
+<td>1.000</td>
+<td>0.844</td>
+<td>0.729</td>
+</tr>
+<tr>
+<td>hard</td>
+<td>5</td>
+<td>1.000</td>
+<td>0.864</td>
+<td>0.714</td>
+</tr>
+<tr>
+<td><strong>压力测试（veryhard）</strong></td>
+<td>20</td>
+<td><strong>0.600</strong></td>
+<td>0.688</td>
+<td>0.611</td>
+</tr>
+</tbody>
+</table>
+<p>压力测试集上的对照：随机 0.200、仅技术质量 0.400、手工权重 0.300、本文方法 0.600。也就是说，当最佳张与次佳张只差 0.25~0.55 px 的失焦、3%~5% 的曝光时，系统仍显著优于基线，但<strong>远没有达到可用</strong>。这一档才是真实连拍的常态，因此我们把它单独列出，而不是把 easy 档的 100% 当成结论。</p>
+<div class="fig w">
+<img src="figures/train_curve.png" alt="训练曲线"/>
+<div class="cap">图 3　Bradley-Terry 训练过程：训练损失单调下降，验证集 Top-1 在第 10 轮左右即稳定在 0.94。</div>
+</div>
+
+<h3>5.3 样例与失败分析</h3>
+<div class="fig p">
+<img src="figures/final_demo_hard.jpg" alt="hard 组选片结果"/>
+<div class="cap">图 4　hard 档一组（8 张）的选片结果。金色框为系统 BEST（与真值一致），红框为该照片内部选出的最优取景框，右上角为文件与效用。</div>
+</div>
+
+<div class="fig p">
+<img src="figures/final_demo_veryhard.jpg" alt="压力测试组"/>
+<div class="cap">图 5　压力测试组：系统把 IMG_0007 选为最佳，真值是 IMG_0006。两张的差别只有细微的失焦与 4% 的曝光，人眼也需要来回比对。</div>
+</div>
+
+<p>失败模式主要有三类：</p>
+<ol>
+<li><strong>亚像素级锐度不可分。</strong> 图 5 这种差别下，<code>rel_sharp</code> 的排名容易被画面内容（纹理多少）干扰，而不是反映真实对焦。改进方向是在同一主体区域上做对齐后比较，而不是全局中心块。</li>
+<li><strong>过曝与"亮"混淆。</strong> 曝光增益同时抬高平均亮度与高光溢出率，当整组偏暗时，中位亮度参考本身会偏向错误的一侧。</li>
+<li><strong>构图维度无效但仍在参与。</strong> <code>composition</code> 权重为负说明它在拖后腿；后续应当按"组内方差"自动屏蔽低方差维度，而不是让模型学一个负权重。</li>
+</ol>
+<h2>6 系统实现</h2>
+<h3>6.1 模块结构</h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>文件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显著性</td>
+<td><code>src/framepick/saliency.py</code></td>
+<td>谱残差 + 相对峰值阈值的主体框</td>
+</tr>
+<tr>
+<td>候选生成</td>
+<td><code>src/framepick/candidates.py</code></td>
+<td>三路合成 + 先验打分 + NMS</td>
+</tr>
+<tr>
+<td>特征</td>
+<td><code>src/framepick/features.py</code></td>
+<td>技术质量 / 构图 / 显著性</td>
+</tr>
+<tr>
+<td>相对特征</td>
+<td><code>src/framepick/relative.py</code></td>
+<td>组内相对量 + 排序打分</td>
+</tr>
+<tr>
+<td>流水线</td>
+<td><code>src/framepick/pipeline.py</code></td>
+<td>两阶段选片</td>
+</tr>
+<tr>
+<td>批量接口</td>
+<td><code>src/framepick/batch.py</code></td>
+<td>目录扫描 + CSV 输出</td>
+</tr>
+<tr>
+<td>桌面端</td>
+<td><code>app/gui.py</code></td>
+<td>tkinter 界面</td>
+</tr>
+<tr>
+<td>训练 / 评测</td>
+<td><code>scripts/train_final.py</code>、<code>scripts/evaluate_final.py</code></td>
+<td>可复现实验</td>
+</tr>
+</tbody>
+</table>
+<p>全部 36 个 Python 文件、约 4,950 行；只依赖 numpy 与 Pillow（GUI 额外用标准库 tkinter）。</p>
+<h3>6.2 GUI 与可执行文件</h3>
+<p>界面为单窗口三栏：左栏是分组列表（组名 / 张数 / 选中文件 / 效用），中间是选中组的大图（红框标出取景框），底部是理由与前五名排序，顶部是"选择目录 → 开始选片 → 导出 CSV"三步操作。处理在后台线程里跑，进度条与状态栏实时更新。</p>
+<p>可执行文件用 PyInstaller 打成单文件：<code>dist/FramePick.exe</code>，双击即用，<strong>不需要安装 Python、不需要改任何代码</strong>。训练权重 <code>weights/final_bt.json</code> 一并打进包里，启动时从 <code>_MEIPASS</code> 读取。</p>
+<h3>6.3 批量选片与测试集 B</h3>
+<p>测试集 A/B 的目录结构是"根目录/组名/图片"，<code>scripts/predict.py</code> 直接吃这种结构：</p>
+<pre><code class="language-bash">python scripts/predict.py --input 测试集B --out 测试集B_选片结果.csv
+</code></pre>
+<p>输出 CSV 的每一行是 <code>group,image_id,rank,utility,reason</code>，每组 <code>rank=1</code> 的那行即选片结果。这条通道与 GUI 用的是同一套代码，因此"GUI 里看到的结果"和"提交的 CSV"必然一致。</p>
+<h3>6.4 性能与参数量</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单张处理耗时</td>
+<td>约 1.0 s（CPU，单进程，1024 长边，32 个候选框）</td>
+</tr>
+<tr>
+<td>一组 8 张</td>
+<td>约 8.5 s</td>
+</tr>
+<tr>
+<td>特征抽取（120 组 / 960 张）</td>
+<td>253 s（6 进程）</td>
+</tr>
+<tr>
+<td>训练</td>
+<td>0.4 s（2,352 个偏好对，96 轮）</td>
+</tr>
+<tr>
+<td>可训练参数</td>
+<td><strong>7 个</strong>（线性排序权重）</td>
+</tr>
+<tr>
+<td>依赖</td>
+<td>numpy + Pillow，无 GPU、无预训练权重</td>
+</tr>
+</tbody>
+</table>
+<p>对比作业里给的参照（VGG16 为 1.38 亿参数），本系统把"参数量"压到了 7 个浮点数：所有表达能力来自特征设计，而不是堆模型。代价是上限有限（见 5.2 的压力测试）。</p>
+<h2>7 分工</h2>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>分工</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>蒋锦宏（组长）</td>
+<td>方案与相对特征设计、排序模型训练与评测、报告撰写、仓库维护</td>
+</tr>
+<tr>
+<td>张满</td>
+<td>数据集构造（连拍合成与难度分档）、批量接口与测试集流程</td>
+</tr>
+<tr>
+<td>章丞轩</td>
+<td>桌面端 GUI、PyInstaller 打包、样例与失败案例分析</td>
+</tr>
+</tbody>
+</table>
+<h2>8 局限与后续</h2>
+<ol>
+<li><strong>真值是构造出来的</strong>，不等于真实用户偏好。测试集 B 发布后应先用它做一次无监督的健全性检查，再考虑用小组内部的两两标注做微调。</li>
+<li><strong>亚像素级判别仍是瓶颈</strong>，需要在主体区域内做对齐后比较，或者引入一个极小的质量回归网络（ONNX，&lt; 1 M 参数）来替代手工锐度。</li>
+<li><strong>组内相对特征要求整组到齐</strong>，不适合流式场景；如要做"边拍边选"，需要改成滑动窗口的在线版本。</li>
+<li><strong>可解释性</strong>目前是模板化理由，后续应把"哪一维赢了、赢多少"变成结构化解释（例如"锐度 +2.1σ、曝光 −0.3σ"）。</li>
+</ol>
+<h2>9 参考文献</h2>
+<ol>
+<li>Chang H., Yu F., Wang J., Ashley D., Finkelstein A. <em>Automatic Triage for a Photo Series.</em> SIGGRAPH 2016.</li>
+<li>Talebi H., Milanfar P. <em>NIMA: Neural Image Assessment.</em> IEEE TIP, 2018.</li>
+<li>Ke J., Wang Q., Wang Y., Milanfar P., Yang F. <em>MUSIQ: Multi-scale Image Quality Transformer.</em> ICCV 2021.</li>
+<li>Hessel J., Holtzman A., Forbes M., Le Bras R., Choi Y. <em>CLIPScore: A Reference-free Evaluation Metric for Image Captioning.</em> EMNLP 2021. arXiv:2104.08718</li>
+<li>Teodoro S., Gunawan A., Kim S. Y., Oh J., Kim M. <em>PRIMEdit: Probability Redistribution for Instance-Aware Multi-Object Video Editing with a New Benchmark Dataset.</em> IEEE TPAMI, 2026. arXiv:2412.12877</li>
+<li>Chen Y., Chen P., Zhang X., Huang Y., Xie Q. <em>EditBoard: Towards a Comprehensive Evaluation Benchmark for Text-Based Video Editing Models.</em> AAAI 2025. arXiv:2409.09668</li>
+<li>Bradley R. A., Terry M. E. <em>Rank Analysis of Incomplete Block Designs.</em> Biometrika, 1952.</li>
+<li>Burges C., Shaked T., Renshaw E., et al. <em>Learning to Rank using Gradient Descent (RankNet).</em> ICML 2005.</li>
+<li>Murray N., Marchesotti L., Perronnin F. <em>AVA: A Large-Scale Database for Aesthetic Visual Analysis.</em> CVPR 2012.</li>
+<li>Hasler D., Süsstrunk S. <em>Measuring Colourfulness in Natural Images.</em> SPIE Human Vision and Electronic Imaging, 2003.</li>
+<li>Immerkær J. <em>Fast Noise Variance Estimation.</em> Computer Vision and Image Understanding, 1996.</li>
+<li>Hou X., Zhang L. <em>Saliency Detection: A Spectral Residual Approach.</em> CVPR 2007.</li>
+</ol>
+<h2>附录 A 复现命令</h2>
+<pre><code class="language-bash">git clone https://github.com/xiaopojiuguan/framepick &amp;&amp; cd framepick
+pip install -e .
+
+# 1) 造数据（真实照片 → 连拍组 + 真值）
+python scripts/gen_final_dataset.py --groups 120
+python scripts/gen_hard_eval.py                 # 压力测试集（20 组）
+
+# 2) 特征 + 训练 + 评测
+python scripts/build_features.py --workers 6
+python scripts/build_features.py --groups-dir data/final/groups_vh --out-dir data/final/features_vh
+python scripts/train_final.py                   # -&gt; weights/final_bt.json
+python scripts/evaluate_final.py                # -&gt; outputs/final/eval.json
+
+# 3) 跑测试集 / 启动界面 / 打包
+python scripts/predict.py --input 测试集B --out 测试集B_选片结果.csv
+python app/gui.py
+python packaging/build_exe.py                   # -&gt; dist/FramePick.exe
+</code></pre>
+<h2>附录 B 仓库结构</h2>
+<pre><code>framepick/
+├─ src/framepick/      核心库（saliency / candidates / features / relative / pipeline / batch）
+├─ app/gui.py          桌面端
+├─ scripts/            造数据、抽特征、训练、评测、批量选片、出图
+├─ weights/            final_bt.json（7 个可训练参数）
+├─ data/final/         连拍组、真值、特征缓存、划分文件
+├─ outputs/final/      eval.json / train_log.json / CSV
+├─ docs/               本报告与配图
+├─ tests/              8 项单元测试
+└─ packaging/          build_exe.py
+</code></pre></body></html>

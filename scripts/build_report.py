@@ -1,11 +1,12 @@
-"""把 docs/设计报告.md 编译成可直接提交的 PDF。
+"""把 docs/*.md 编译成可直接提交的 PDF。
 
 为什么不用 Word：报告里有大量表格和公式，Markdown 是单一事实来源（GitHub 上也能直接看），
 用 Chrome 无头模式打印成 PDF 能保证「网页看到什么、PDF 就是什么」，且不需要装任何 Office。
 
-    python scripts/build_report.py
-    → docs/设计报告.html （中间产物，可单独分享）
-    → docs/设计报告.pdf  （提交用）
+    python scripts/build_report.py                     # 期中：docs/设计报告.md
+    python scripts/build_report.py 期末报告.md          # 期末
+    → docs/<同名>.html （中间产物，可单独分享）
+    → docs/<同名>.pdf  （提交用）
 """
 
 from __future__ import annotations
@@ -21,7 +22,24 @@ import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-SRC = DOCS / "设计报告.md"
+NAME = sys.argv[1] if len(sys.argv) > 1 else "设计报告.md"
+SRC = DOCS / NAME if not Path(NAME).is_absolute() else Path(NAME)
+
+# 两份报告共用一套排版，只是封面文案不同
+COVERS = {
+    "设计报告.md": dict(
+        tag="机器视觉 · 2026 期中设计报告",
+        title="智能选片",
+        sub="从一组相似照片中选出最值得保留的一张<br/>——组内相对排序与取景框优化",
+        date="2026 年 11 月",
+    ),
+    "期末报告.md": dict(
+        tag="机器视觉 · 2026 期末报告",
+        title="智能选片",
+        sub="可训练排序 + 组内相对特征 + 可执行交付<br/>——从设计到可复现系统",
+        date="2026 年 12 月",
+    ),
+}
 
 CHROME_CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -168,9 +186,9 @@ def preprocess(md_text: str) -> str:
 
 COVER = """
 <section class="cover">
-  <div class="cover-tag">机器视觉 · 2026 期中设计报告</div>
-  <h1 class="cover-title">智能选片</h1>
-  <div class="cover-sub">从一组相似照片中选出最值得保留的一张<br/>——组内相对排序与取景框优化</div>
+  <div class="cover-tag">{tag}</div>
+  <h1 class="cover-title">{title}</h1>
+  <div class="cover-sub">{sub}</div>
   <div class="cover-line"></div>
   <table class="cover-table">
     <tr><th>项目名称</th><td>FramePick · 智能选片与取景框优化系统</td></tr>
@@ -179,7 +197,7 @@ COVER = """
     <tr><th>组员</th><td>张满　202493002</td></tr>
     <tr><th>组员</th><td>章丞轩　202493001</td></tr>
     <tr><th>代码仓库</th><td>github.com/xiaopojiuguan/framepick</td></tr>
-    <tr><th>提交日期</th><td>2026 年 11 月</td></tr>
+    <tr><th>提交日期</th><td>{date}</td></tr>
   </table>
 </section>
 """
@@ -252,6 +270,8 @@ svg { display: block; margin: 14px auto; width: 100%; max-width: 100%; height: a
 img { max-width: 100%; height: auto; }
 .fig { margin: 14px 0 16px; page-break-inside: avoid; }
 .fig img { display: block; width: 100%; border: 1px solid #e5e7eb; border-radius: 4px; }
+.fig.p img { width: 72%; margin: 0 auto; }
+.fig.w img { width: 78%; margin: 0 auto; }
 .fig .cap { margin-top: 6px; font-size: 8.9pt; color: #4b5563; text-align: center;
   font-family: "Microsoft YaHei", "Songti SC", sans-serif; line-height: 1.6; }
 """
@@ -263,8 +283,7 @@ def build() -> Path:
     (DOCS / "figures").mkdir(exist_ok=True)
     (DOCS / "figures" / "architecture.svg").write_text(arch, encoding="utf-8")
 
-    body_md = md.split("\n---\n", 1)[1] if md.startswith("#") is False else md
-    # 去掉报告 Markdown 里自带的标题块（前 5 行元信息），封面已包含
+    # 去掉报告 Markdown 里自带的标题块（前几行元信息），封面已包含
     lines = md.splitlines()
     start = next(i for i, ln in enumerate(lines) if ln.startswith("## 摘要"))
     body_md = "\n".join(lines[start:])
@@ -273,12 +292,16 @@ def build() -> Path:
     body_html = markdown.markdown(body_md, extensions=["tables", "fenced_code", "sane_lists"])
     body_html = body_html.replace("@@ARCH@@", arch)
 
+    meta = COVERS.get(SRC.name, COVERS["设计报告.md"])
+    cover = COVER.format(**meta)
+    subtitle = "期中设计报告" if SRC.name == "设计报告.md" else "期末报告"
+
     doc = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
-<title>智能选片 · 期中设计报告</title>
+<title>智能选片 · {subtitle}</title>
 <style>{CSS}</style></head>
-<body>{COVER}{body_html}</body></html>"""
-    out_html = DOCS / "设计报告.html"
+<body>{cover}{body_html}</body></html>"""
+    out_html = SRC.with_suffix(".html")
     out_html.write_text(doc, encoding="utf-8")
     return out_html
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">01 / 问题</text>
+  <text x="80" y="126" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">连拍的差别，只有像素级</text>
+  <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="300" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="96" font-weight="700" fill="#FFB020">0.5 px</text>
+  <text x="80" y="352" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="28" fill="#93A6B8">是连拍里“糊”与“不糊”的全部距离</text>
+  <line x1="80" y1="392" x2="560" y2="392" stroke="#22303D" stroke-width="1"/>
+  <text x="80" y="444" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="32" fill="#E9F0F7">人眼能选，</text>
+  <text x="80" y="490" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="32" fill="#E9F0F7">机器要先学会“比”。</text>
+  <text x="80" y="556" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">降采样之后，这 0.5 px 会被完全抹平——</text>
+  <text x="80" y="586" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">这正是我们第一版锐度指标失效的原因。</text>
+
+  <!-- icon: tabler-filled/photo -->
+  <g transform="translate(648, 200) scale(1.41667)" fill="#4CC2FF">
+    <path d="M8.813 11.612c.457 -.38 .918 -.38 1.386 .011l.108 .098l4.986 4.986l.094 .083a1 1 0 0 0 1.403 -1.403l-.083 -.094l-1.292 -1.293l.292 -.293l.106 -.095c.457 -.38 .918 -.38 1.386 .011l.108 .098l4.674 4.675a4 4 0 0 1 -3.775 3.599l-.206 .005h-12a4 4 0 0 1 -3.98 -3.603l6.687 -6.69l.106 -.095zm9.187 -9.612a4 4 0 0 1 3.995 3.8l.005 .2v9.585l-3.293 -3.292l-.15 -.137c-1.256 -1.095 -2.85 -1.097 -4.096 -.017l-.154 .14l-.307 .306l-2.293 -2.292l-.15 -.137c-1.256 -1.095 -2.85 -1.097 -4.096 -.017l-.154 .14l-5.307 5.306v-9.585a4 4 0 0 1 3.8 -3.995l.2 -.005h12zm-2.99 5l-.127 .007a1 1 0 0 0 0 1.986l.117 .007l.127 -.007a1 1 0 0 0 0 -1.986l-.117 -.007z" />
+  </g>
+  <text x="700" y="226" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="28" font-weight="700" fill="#E9F0F7">构图几乎不变</text>
+  <text x="700" y="262" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">差别集中在失焦、曝光、白平衡、机位抖动</text>
+  <line x1="648" y1="296" x2="1200" y2="296" stroke="#22303D" stroke-width="1"/>
+
+  <!-- icon: tabler-filled/scale -->
+  <g transform="translate(648, 332) scale(1.41667)" fill="#4CC2FF">
+    <path d="M12 2a1 1 0 0 1 1 1v1.152l5.159 .86a.98 .98 0 0 1 .636 .38l.041 .059l.058 .102l3.024 6.05l.035 .094l.025 .096l.016 .1l.005 .12l-.003 .061a3.996 3.996 0 0 1 -3.996 3.926a4 4 0 0 1 -4 -4a1 1 0 0 1 .106 -.447l2.393 -4.79l-3.499 -.583v12.82h4a1 1 0 0 1 0 2h-10a1 1 0 0 1 0 -2h4v-12.82l-3.5 .583l2.418 4.84l.035 .094l.025 .096l.016 .1l.005 .12l-.003 .061a3.996 3.996 0 0 1 -3.996 3.926a4 4 0 0 1 -4 -4a1 1 0 0 1 .106 -.447l3.034 -6.065l.039 -.061l.025 -.034a.98 .98 0 0 1 .636 -.38l5.16 -.862v-1.151a1 1 0 0 1 1 -1" />
+  </g>
+  <text x="700" y="358" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="28" font-weight="700" fill="#E9F0F7">绝对打分没有意义</text>
+  <text x="700" y="394" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">一组全糊的照片里，最不糊的那张才是对的</text>
+  <line x1="648" y1="428" x2="1200" y2="428" stroke="#22303D" stroke-width="1"/>
+
+  <!-- icon: tabler-filled/keyframe-align-center -->
+  <g transform="translate(648, 464) scale(1.41667)" fill="#4CC2FF">
+    <path d="M12 19a1 1 0 0 1 .993 .883l.007 .117v2a1 1 0 0 1 -1.993 .117l-.007 -.117v-2a1 1 0 0 1 1 -1z" />
+    <path d="M12 6c-.629 0 -1.214 .301 -1.606 .807l-2.908 3.748a2.395 2.395 0 0 0 -.011 2.876l2.919 3.762c.39 .505 .977 .807 1.606 .807c.629 0 1.214 -.301 1.606 -.807l2.908 -3.748a2.395 2.395 0 0 0 .011 -2.876l-2.919 -3.762a2.032 2.032 0 0 0 -1.606 -.807z" />
+    <path d="M12 1a1 1 0 0 1 .993 .883l.007 .117v2a1 1 0 0 1 -1.993 .117l-.007 -.117v-2a1 1 0 0 1 1 -1z" />
+    <path d="M5 11a1 1 0 0 1 .117 1.993l-.117 .007h-2a1 1 0 0 1 -.117 -1.993l.117 -.007h2z" />
+    <path d="M21 11a1 1 0 0 1 .117 1.993l-.117 .007h-2a1 1 0 0 1 -.117 -1.993l.117 -.007h2z" />
+  </g>
+  <text x="700" y="490" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="28" font-weight="700" fill="#E9F0F7">裁剪与选片是两件事</text>
+  <text x="700" y="526" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">“这张怎么裁好看” 与 “这组留哪张” 尺度不同</text>
+  <line x1="648" y1="560" x2="1200" y2="560" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="696" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="696" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">02</text>
+</svg>

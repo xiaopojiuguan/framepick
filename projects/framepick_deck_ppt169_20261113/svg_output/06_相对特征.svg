@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">05 / 阶段二</text>
+  <text x="80" y="126" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">阶段二：把“相对”做成特征</text>
+  <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="196" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="24" fill="#93A6B8">对一组照片联合计算三个相对量——分母来自同一组，而不是全局统计。</text>
+
+  <rect x="80" y="228" width="340" height="290" fill="#131C26" stroke="#22303D" stroke-width="1"/>
+  <text x="108" y="274" font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#4CC2FF">rel_lum</text>
+  <line x1="108" y1="292" x2="392" y2="292" stroke="#22303D" stroke-width="1"/>
+  <text x="108" y="330" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#E9F0F7">exp(−((L − median)/0.10)²)</text>
+  <text x="108" y="386" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">连拍里多数帧曝光是准的，</text>
+  <text x="108" y="414" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">中位亮度就是最稳的参考</text>
+  <text x="108" y="474" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">曝光一致性</text>
+
+  <rect x="470" y="228" width="340" height="290" fill="#182330" stroke="#7C5CFF" stroke-width="1"/>
+  <text x="498" y="274" font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#7C5CFF">rel_sharp</text>
+  <line x1="498" y1="292" x2="782" y2="292" stroke="#22303D" stroke-width="1"/>
+  <text x="498" y="330" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#E9F0F7">var_i / max_j var_j</text>
+  <text x="498" y="386" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">锐度相对本组最锐者，</text>
+  <text x="498" y="414" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">连拍里最先被淘汰的是糊片</text>
+  <text x="498" y="474" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">相对锐度 · 权重最大</text>
+
+  <rect x="860" y="228" width="340" height="290" fill="#131C26" stroke="#22303D" stroke-width="1"/>
+  <text x="888" y="274" font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#4CC2FF">rel_color</text>
+  <line x1="888" y1="292" x2="1172" y2="292" stroke="#22303D" stroke-width="1"/>
+  <text x="888" y="330" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#E9F0F7">C_i / max_j C_j</text>
+  <text x="888" y="386" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">色彩相对本组最鲜艳者，</text>
+  <text x="888" y="414" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">白平衡漂移会拉低这一项</text>
+  <text x="888" y="474" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">色彩饱和度</text>
+
+  <rect x="80" y="552" width="1120" height="76" fill="#182330" stroke="#FFB020" stroke-width="1"/>
+  <text x="108" y="600" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="22" fill="#E9F0F7">只做组内标准化不够：线性缩放改变不了“整组偏暗时最暗那张曝光分最高”这类非线性错位。</text>
+
+  <text x="80" y="700" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="700" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">06</text>
+</svg>

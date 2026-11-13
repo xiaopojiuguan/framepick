@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">07 / 结果</text>
+  <text x="80" y="126" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">结果：消融与难度分层</text>
+  <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="238" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#FFB020">1.000</text>
+  <text x="80" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">Top-1 命中率</text>
+
+  <text x="360" y="238" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#E9F0F7">0.844</text>
+  <text x="360" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">NDCG@3</text>
+
+  <text x="640" y="238" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#E9F0F7">0.720</text>
+  <text x="640" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">成对准确率</text>
+
+  <text x="920" y="238" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#93A6B8">0.778</text>
+  <text x="920" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">手工权重 · 只做组内标准化</text>
+
+  <line x1="80" y1="300" x2="1200" y2="300" stroke="#22303D" stroke-width="1"/>
+
+  <image href="../images/eval_bars.png" x="170" y="316" width="940" height="278" preserveAspectRatio="xMidYMid meet"/>
+
+  <text x="640" y="626" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8" text-anchor="middle">仅构图 0.111 低于随机 0.222 —— 同场景内构图几乎不变，这一维度在组内是噪声而非证据。</text>
+
+  <text x="80" y="690" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="690" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">08</text>
+</svg>

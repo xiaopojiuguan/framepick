@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">03 / 阶段一</text>
+  <text x="80" y="126" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">阶段一：三路合成候选取景框</text>
+  <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
+
+  <image href="../images/real_candidates.jpg" x="190" y="166" width="900" height="320" preserveAspectRatio="xMidYMid meet"/>
+  <text x="640" y="514" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="18" fill="#93A6B8" text-anchor="middle">左：原图与 Top-4 候选框（红为最优）　·　中：谱残差显著性　·　右：阶段一选出的最优裁剪</text>
+
+  <line x1="80" y1="538" x2="1200" y2="538" stroke="#22303D" stroke-width="1"/>
+  <text x="80" y="578" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="22" font-weight="700" fill="#4CC2FF">三路合成</text>
+  <text x="80" y="612" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">整图基线 · 7 宽高比 × 4 档面积</text>
+  <text x="80" y="640" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">网格滑窗 · 三分点/中心反解</text>
+
+  <text x="470" y="578" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="22" font-weight="700" fill="#4CC2FF">排序与抑制</text>
+  <text x="470" y="612" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">显著性质量 + 构图先验 + 面积先验</text>
+  <text x="470" y="640" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">IoU &gt; 0.88 贪心抑制，保留 32 个</text>
+
+  <text x="880" y="578" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="22" font-weight="700" fill="#4CC2FF">显著性</text>
+  <text x="880" y="612" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">谱残差（Hou &amp; Zhang 2007）</text>
+  <text x="880" y="640" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">阈值取相对峰值的 0.78</text>
+
+  <text x="80" y="690" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="690" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">04</text>
+</svg>

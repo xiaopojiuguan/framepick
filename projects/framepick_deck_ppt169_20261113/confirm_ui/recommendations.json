@@ -1,0 +1,45 @@
+{
+  "stage": "stage1",
+  "lang": "zh",
+  "recommend": {
+    "canvas": "ppt169",
+    "mode": "instructional",
+    "visual_style": "dark-tech",
+    "delivery_purpose": "presentation"
+  },
+  "audience": {
+    "value": "机器视觉课程教师与同学，课堂终期展示（约 8 分钟讲述 + 演示）"
+  },
+  "content_divergence": {
+    "value": "比期末报告更精简：只保留问题定义、方法主干、关键指标与结论，不引入报告之外的新事实"
+  },
+  "visual_style_spectrum": [
+    {
+      "id": "dark-tech",
+      "tag_zh": "稳妥专业",
+      "tag_en": "Safe & professional",
+      "tag_ja": "手堅くプロフェッショナル",
+      "note_zh": "深色画布 + 发光强调，投影对比最强，像算法产品发布会",
+      "note_en": "dark canvas with glow accents, like an algorithm product launch",
+      "note_ja": "暗い背景に光るアクセント、アルゴリズム製品発表風"
+    },
+    {
+      "id": "swiss-minimal",
+      "tag_zh": "学术克制",
+      "tag_en": "Academic restraint",
+      "tag_ja": "学術的に抑制",
+      "note_zh": "纯白网格、大留白、零装饰，像 CVPR 的口头报告版面",
+      "note_en": "white grid, generous whitespace, like a CVPR oral session",
+      "note_ja": "白いグリッドと余白、CVPR 口頭発表風"
+    },
+    {
+      "id": "blueprint",
+      "tag_zh": "工程蓝图",
+      "tag_en": "Engineering blueprint",
+      "tag_ja": "エンジニアリング設計図",
+      "note_zh": "深底线稿 + 等距结构 + 标注，像相机模组的设计图纸",
+      "note_en": "schematic linework and annotations, like a camera-module blueprint",
+      "note_ja": "設計図風の線画と注記、カメラモジュールの図面風"
+    }
+  ]
+}

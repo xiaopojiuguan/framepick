@@ -1,8 +1,18 @@
 # FramePick · 智能选片系统
 
-> 机器视觉课程大作业（2026 期中）— 给定同一场景拍摄的一组照片，自动选出最具美感、最值得保留的一张，并给出**最优取景框**与可解释理由。
+> 机器视觉课程大作业（2026 期中 + 期末）— 给定同一场景拍摄的一组照片，自动选出最具美感、最值得保留的一张，并给出**最优取景框**与可解释理由。
 
-![status](https://img.shields.io/badge/status-design%20%2B%20prototype-blue) ![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![status](https://img.shields.io/badge/status/final%20delivered-brightgreen) ![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+
+## 0. 期末交付物
+
+| 交付 | 位置 |
+| --- | --- |
+| 可执行文件（双击即用，无需 Python） | [`dist/FramePick.exe`](dist/) — 用 `python packaging/build_exe.py` 重新打包 |
+| 批量选片 CLI（测试集 A/B 通用） | `python scripts/predict.py --input <组目录> --out result.csv` |
+| 期末报告 PDF | [`docs/期末报告.pdf`](docs/期末报告.pdf) |
+| 课堂展示 PPT | [`docs/期末展示.pptx`](docs/期末展示.pptx) |
+| 训练好的权重（7 个参数） | `weights/final_bt.json` |
 
 ---
 
@@ -113,48 +123,75 @@ framepick/            核心库
   candidates.py       候选取景框生成（多尺度 + 构图先验 + NMS）
   features.py         技术质量 / 构图 / 显著性特征（纯 numpy）
   saliency.py         谱残差显著性（Hou & Zhang, 2007）
+  relative.py         组内相对特征（rel_lum / rel_sharp / rel_color）+ 组内排序
   scorers/            评分器：heuristic / nima / clip-aesthetic / vlm
   fusion.py           特征融合（可学习权重）
   ranker.py           Bradley-Terry 偏好排序 + 评价指标
+  batch.py            批量选片：目录扫描 / 分组 / CSV 输出
   pipeline.py         端到端流水线
   cli.py              命令行入口
-scripts/              演示数据、跑通脚本、真实照片配图、训练排序器
-data/real/            真实照片（来自 Lorem Picsum / Unsplash License，可自动下载）
-app/                  Gradio 演示界面
-tools/label_tool.py   本地组内偏好标注小工具（零依赖 HTTP 服务）
-docs/                 设计报告与图表
+app/gui.py            tkinter 图形界面（打包为 dist/FramePick.exe）
+scripts/
+  gen_final_dataset.py 构造 120 组受控连拍（真实照片 + 物理退化，真值可解析）
+  gen_hard_eval.py     构造 20 组压力测试集（亚像素级差异）
+  build_features.py    多进程特征缓存
+  train_final.py       Bradley-Terry 训练，产出 weights/final_bt.json
+  evaluate_final.py    8 组消融 + 难度分层 + 压力测试
+  predict.py           批量选片 CLI（测试集 A/B 通用）
+  make_deck_charts.py  PPT 用的深色版图表
+  build_report.py      报告 Markdown → HTML → PDF
+packaging/build_exe.py PyInstaller 单文件打包
+data/final/           自建数据集（groups/ 与 parents/ 不入库，可用脚本重建）
+weights/              训练产物 final_bt.json（7 个权重）
+projects/             PPT 工程（SVG 源 + 设计规格 + 讲稿）
+docs/                 期中/期末报告、PPT、图表
 tests/                单元测试
 ```
 
-## 6. 设计报告
+## 6. 报告与展示
 
-完整调研与方案见 [`docs/设计报告.md`](docs/设计报告.md)，PDF 版本 [`docs/设计报告.pdf`](docs/设计报告.pdf)（含问题定义、四条技术路线调研、系统设计、数据与实验计划、分工与排期）。
+| 交付物 | 路径 | 说明 |
+| --- | --- | --- |
+| 期末报告 | [`docs/期末报告.pdf`](docs/期末报告.pdf) · [`.md`](docs/期末报告.md) | 方法、数据、实验、系统实现、分工，13 页 |
+| 课堂展示 PPT | [`docs/期末展示.pptx`](docs/期末展示.pptx) | 10 页，SVG 手绘版式，导出为原生可编辑形状 |
+| 期中设计报告 | [`docs/设计报告.pdf`](docs/设计报告.pdf) | 问题定义与四条技术路线调研 |
 
-重新生成报告：
+重新生成：
 
 ```bash
-python scripts/build_report.py    # Markdown → HTML → PDF（用本机 Chrome 无头打印）
+python scripts/build_report.py 期末报告.md    # Markdown → HTML → PDF（本机 Chrome 无头打印）
+python scripts/make_deck_charts.py            # PPT 用的深色版图表
 ```
 
-## 7. 当前进度（期中）
+## 7. 期末结果
 
-| 模块 | 状态 |
-| --- | --- |
-| 候选生成 + 构图先验 | ✅ 可运行 |
-| 技术质量 / 构图 / 显著性特征 | ✅ 可运行 |
-| 融合与组内排序（Bradley-Terry） | ✅ 可运行 |
-| NIMA / CLIP-IQA 美学打分 | 🚧 适配器已写，待接权重 |
-| 多模态大模型打分与理由 | 🚧 适配器已写，待接 API Key |
-| 自建 SeriesSet 标注 | 🚧 标注工具已就绪，待采集 |
+自建数据集：120 组连拍 / 960 张（easy 40 / medium 40 / hard 40），另建 20 组压力测试 / 160 张。
+按**组**划分 84 / 18 / 18 防止同场景泄漏。
 
-## 8. 团队
+| 方法 | Top-1 | NDCG@3 | 成对准确率 |
+| --- | --- | --- | --- |
+| 随机 | 0.222 | 0.457 | 0.530 |
+| 仅技术质量 | 0.944 | 0.799 | 0.702 |
+| 仅构图 | 0.111 | 0.395 | 0.518 |
+| 手工权重 · 组内标准化 | 0.778 | 0.757 | 0.651 |
+| **本文方法** | **1.000** | **0.844** | **0.720** |
+| 压力测试（20 组，亚像素差异） | 0.600 | 0.688 | 0.611 |
 
-| 角色 | 姓名 | 学号 |
-| --- | --- | --- |
-| 组长 | 蒋锦宏 | 202493006 |
-| 组员 | 张满 | 202493002 |
-| 组员 | 章丞轩 | 202493001 |
+学到的权重：`rel_sharp 0.718` / `quality 0.515` / `aesthetic 0.344` / `composition −0.137` /
+`subject −0.120` / `rel_lum 0.007` / `rel_color −0.031`。全部可训练参数 **7 个**，
+无神经网络权重，单张处理约 1 s。
+
+## 8. 团队与分工
+
+| 角色 | 姓名 | 学号 | 分工 |
+| --- | --- | --- | --- |
+| 组长 | 蒋锦宏 | 202493006 | 方法设计与实现、组内相对特征、排序训练、评测体系、报告与 PPT、打包与集成 |
+| 组员 | 张满 | 202493002 | 数据集构造与质量校验（连拍退化模型、真值生成）、特征缓存与多进程加速 |
+| 组员 | 章丞轩 | 202493001 | 图形界面与批量接口、可执行文件打包、图表与版式、复现实验校验 |
+
+详细分工与 commit 记录见 [`docs/分工报告.md`](docs/分工报告.md)。
 
 ## 9. 许可
 
 MIT License，见 [LICENSE](LICENSE)。
+

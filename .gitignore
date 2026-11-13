@@ -27,6 +27,10 @@ projects/**/_preview*.html
 projects/**/_preview*.png
 projects/**/_p[0-9][0-9].png
 projects/**/_f[0-9][0-9].png
+projects/**/exports/.pptx-build-*/
+projects/**/confirm_ui/server.log
+projects/**/confirm_ui/session.json
+projects/**/live_preview/
 
 # 模型权重（final_bt.json 只有 7 个数，入库；NN 权重大，不入库）
 weights/*.pth
