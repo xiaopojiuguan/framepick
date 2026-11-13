@@ -5,15 +5,30 @@ __pycache__/
 .venv/
 venv/
 build/
-dist/
+dist/*
+# 例外：交付用的可执行文件入库（作业要求「无需改代码即可运行」）
+!dist/FramePick.exe
 
 # 数据与输出（数据集体积大，不入库；用 data/README.md 说明获取方式）
 data/series/
 data/raw/
-outputs/
+data/final/groups/
+data/final/groups_vh/
+data/final/parents/
+outputs/*
 *.csv
+# 例外：训练日志与评测结果是小体积的复现凭据，入库
+!outputs/final/
+!outputs/final/*.json
 
-# 模型权重
+# PPT 工程的中间产物（设计规格、SVG 源、讲稿仍入库）
+projects/**/backup/
+projects/**/_preview*.html
+projects/**/_preview*.png
+projects/**/_p[0-9][0-9].png
+projects/**/_f[0-9][0-9].png
+
+# 模型权重（final_bt.json 只有 7 个数，入库；NN 权重大，不入库）
 weights/*.pth
 weights/*.pt
 weights/*.onnx
