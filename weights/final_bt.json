@@ -1,0 +1,34 @@
+{
+  "dims": [
+    "quality",
+    "aesthetic",
+    "composition",
+    "subject",
+    "rel_lum",
+    "rel_sharp",
+    "rel_color"
+  ],
+  "w_raw": [
+    0.5151780632535543,
+    0.34427961745473096,
+    -0.13672494267493138,
+    -0.1202280074921648,
+    0.007012720613336607,
+    0.7176389113483798,
+    -0.03111657915742632
+  ],
+  "fusion_weights": {
+    "quality": 0.3252,
+    "aesthetic": 0.2173,
+    "composition": 0.0,
+    "subject": 0.0,
+    "bias": 0.0
+  },
+  "train": {
+    "lr": 0.06,
+    "epochs": 96,
+    "l2": 0.003,
+    "n_groups": 84,
+    "n_pairs": 2352
+  }
+}

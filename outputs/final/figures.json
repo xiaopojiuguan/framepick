@@ -1,0 +1,14 @@
+[
+  {
+    "group": "g0003",
+    "tier": "hard",
+    "hit": true,
+    "fig": "final_demo_hard.jpg"
+  },
+  {
+    "group": "v001",
+    "tier": "veryhard",
+    "hit": false,
+    "fig": "final_demo_veryhard.jpg"
+  }
+]
