@@ -43,3 +43,6 @@ weights/*.npz
 Thumbs.db
 .idea/
 .vscode/
+
+# 报告编译的中间 HTML（PDF 才是交付物）
+docs/*.html
