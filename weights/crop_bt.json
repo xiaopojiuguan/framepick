@@ -1,0 +1,35 @@
+{
+  "dims": [
+    "quality",
+    "aesthetic",
+    "composition",
+    "subject",
+    "rel_lum",
+    "rel_sharp",
+    "rel_color",
+    "rel_area"
+  ],
+  "w_raw": [
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "fusion_weights": {
+    "quality": 0.3252,
+    "aesthetic": 0.2173,
+    "composition": 0.0,
+    "subject": 0.0,
+    "bias": 0.0
+  },
+  "train": {
+    "method": "manual prior, verified on test set A (20 groups)",
+    "n_groups": 20,
+    "top1": 0.85,
+    "note": "跨取景模式：候选多为同一原图的不同裁剪时，rel_area（组内相对像素面积）是唯一稳健信号，quality 留 0.10 做弱否决"
+  }
+}

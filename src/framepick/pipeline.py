@@ -192,7 +192,12 @@ class FramePick:
         # ---- 第二阶段：组内比较照片（相对化：只在这 N 张之间标准化）
         photo_list = [(nm, per_photo_best[nm]) for nm, _r, _s, _h in loaded]
         group_feats = [c.features for _nm, c in photo_list]
-        # 组内相对特征（曝光一致性 / 相对锐度 / 相对色彩），必须整组一起算
+        # 原图像素数：一组候选若是"同一张原图的不同裁剪"，像素数就直接反映
+        # 裁掉了多少（裁得越狠像素越少）。工作图被缩放到 work_size，用 scale
+        # 还原回原尺寸，否则大图小图会被压成同一量级、信号全丢。
+        for (_nm, cand), (_n2, rgb, sc, _h) in zip(photo_list, loaded):
+            cand.features["raw_pixels"] = float(rgb.shape[0] * rgb.shape[1]) * float(sc) ** 2
+        # 组内相对特征（曝光一致性 / 相对锐度 / 相对色彩 / 相对面积），必须整组一起算
         for f, rel in zip(group_feats, group_relative(group_feats)):
             f.update(rel)
         if self.ranker and self.ranker.get("w"):

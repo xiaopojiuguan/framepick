@@ -20,6 +20,7 @@ outputs/*
 # 例外：训练日志与评测结果是小体积的复现凭据，入库
 !outputs/final/
 !outputs/final/*.json
+!outputs/final/*.csv
 
 # PPT 工程的中间产物（设计规格、SVG 源、讲稿仍入库）
 projects/**/backup/

@@ -20,7 +20,7 @@ import numpy as np
 
 __all__ = ["group_relative", "rank_group", "REL_DIMS"]
 
-REL_DIMS = ("rel_lum", "rel_sharp", "rel_color")
+REL_DIMS = ("rel_lum", "rel_sharp", "rel_color", "rel_area")
 
 
 def group_relative(feats: list[dict], lum_tol: float = 0.10) -> list[dict]:
@@ -31,6 +31,7 @@ def group_relative(feats: list[dict], lum_tol: float = 0.10) -> list[dict]:
     lum = np.asarray([float(f.get("raw_mean_lum", 0.5)) for f in feats], dtype=np.float64)
     lap = np.asarray([float(f.get("raw_lap_var", 0.0)) for f in feats], dtype=np.float64)
     col = np.asarray([float(f.get("colorfulness", 0.0)) for f in feats], dtype=np.float64)
+    px = np.asarray([float(f.get("raw_pixels", 0.0)) for f in feats], dtype=np.float64)
 
     med = float(np.median(lum))
     lap_max = float(np.max(lap)) + 1e-12
@@ -42,11 +43,20 @@ def group_relative(feats: list[dict], lum_tol: float = 0.10) -> list[dict]:
         rel_lum = float(np.exp(-((lum[i] - med) / max(lum_tol, 1e-6)) ** 2))
         rel_sharp = float(lap[i] / lap_max)
         rel_color = float(col[i] / col_max)
+        # 相对面积：一组候选若是同一张原图的不同裁剪，像素数直接反映裁掉了多少。
+        # 用对数比而不是线性比——面积差一个数量级时线性比会把其余帧全压成 0。
+        if px.max() > 0:
+            rel_area = float(
+                np.clip(np.log(px[i] + 1e-9) / np.log(px.max() + 1e-9), 0.0, 1.0)
+            )
+        else:
+            rel_area = 0.5
         out.append(
             {
                 "rel_lum": rel_lum,
                 "rel_sharp": rel_sharp,
                 "rel_color": rel_color,
+                "rel_area": rel_area,
                 "burst_quality": float(0.45 * rel_sharp + 0.35 * rel_lum + 0.20 * rel_color),
             }
         )
@@ -63,6 +73,10 @@ def rank_group(feats: list[dict], dims: list[str], w: list[float], gain: float =
     X = np.asarray([[float(f.get(d, 0.0)) for d in dims] for f in feats], dtype=np.float64)
     if len(X) == 0:
         return np.zeros(0)
+    if len(X) == 1:
+        # 组里只有一张时没有"组内比较"可言，z-score 恒为 0 会让效用在
+        # sigmoid(0)=0.5 上悬着；这张必然是选中项，直接给满
+        return np.ones(1)
     mu = X.mean(axis=0, keepdims=True)
     sd = np.maximum(X.std(axis=0, keepdims=True), 1e-6)
     Z = (X - mu) / sd

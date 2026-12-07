@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT.parent
-OUT = PARENT / f"提交_期末_{datetime.now():%Y%m%d}"
+OUT = PARENT / "提交_期末"
 NAME = "智能选片"
 
 # 打包源代码时跳过的东西：exe 单独交，导出的 PPTX 与 docs 重复，真实照片可脚本重下
@@ -90,6 +90,9 @@ def main() -> int:
     for d in (d1, d2, d3, d4, d5, d6):
         d.mkdir(parents=True)
 
+    # 0 提交清单
+    shutil.copy2(ROOT / "docs" / "提交清单.txt", OUT / "00_提交清单.txt")
+
     # 1 源代码
     n, size = build_zip(d1 / "FramePick_源代码.zip")
 
@@ -106,6 +109,18 @@ def main() -> int:
         ROOT / "docs" / "期末报告.pdf",
         d4 / f"{NAME}_期末报告_蒋锦宏_张满_章丞轩.pdf",
     )
+
+    # 5 测试集结果：A 已跑、B 待发布，附输出格式样例
+    shutil.copy2(ROOT / "docs" / "提交说明_测试集.txt", d5 / "说明.txt")
+    pairs = (
+        ("outputs/final/testA_result.csv", "测试集A_选片结果.csv"),
+        ("outputs/final/testA_gt_check.csv", "测试集A_一致性检查.csv"),
+        ("outputs/final/testB_sample20.csv", "格式样例_自建数据.csv"),
+    )
+    for src, dst in pairs:
+        p = ROOT / src
+        if p.exists():
+            shutil.copy2(p, d5 / dst)
 
     # 6 课堂展示
     shutil.copy2(

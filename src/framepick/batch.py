@@ -13,34 +13,60 @@
 from __future__ import annotations
 
 import csv
+import fnmatch
 import json
 import re
 from pathlib import Path
 from typing import Iterable, Sequence
 
+from PIL import Image
+
 from .fusion import FusionWeights
 from .io_utils import IMAGE_EXTS
 from .pipeline import FramePick
 
-__all__ = ["scan_groups", "load_weights", "load_ranker", "predict_groups", "write_csv"]
+__all__ = [
+    "scan_groups", "load_weights", "load_ranker", "predict_groups", "write_csv",
+    "detect_mode", "group_aspect_dispersion",
+]
 
 
 def _images_in(d: Path) -> list[Path]:
     return sorted(p for p in d.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTS)
 
 
-def scan_groups(root: str | Path) -> dict[str, list[Path]]:
-    """扫描目录，返回 {组名: [图片路径...]}。"""
+def _is_label_file(p: Path, exclude: Sequence[str] = ()) -> bool:
+    """判断是不是"标签文件"而不是候选照片。
+
+    测试集常把真值图直接放进组目录（``GT.jpg``），它不能参与选片，否则等于
+    让答案自己参赛。这里默认排除文件主干恰好是 ``GT`` 的图片（``GT.jpg`` /
+    ``gt.png``），额外的模式用 ``exclude`` 传 fnmatch 通配符。
+    """
+    if p.stem.upper() == "GT":
+        return True
+    return any(fnmatch.fnmatch(p.name.lower(), pat.lower()) for pat in exclude)
+
+
+def scan_groups(
+    root: str | Path, exclude: Sequence[str] = ()
+) -> dict[str, list[Path]]:
+    """扫描目录，返回 {组名: [图片路径...]}。
+
+    ``exclude`` 收 fnmatch 通配符（如 ``("GT.*", "*_ref.jpg")``），可重复传。
+    """
     root = Path(root)
     if not root.exists():
         raise FileNotFoundError(f"目录不存在：{root}")
 
-    subdirs = [d for d in sorted(root.iterdir()) if d.is_dir() and _images_in(d)]
+    def images(d: Path) -> list[Path]:
+        return [p for p in _images_in(d) if not _is_label_file(p, exclude)]
+
+    subdirs = [d for d in sorted(root.iterdir()) if d.is_dir() and images(d)]
     if subdirs:
-        return {d.name: _images_in(d) for d in subdirs}
+        return {d.name: images(d) for d in subdirs}
 
     # 一级结构：按文件名前缀（第一段）分组
-    files = _images_in(root)
+    files = images(root)
     groups: dict[str, list[Path]] = {}
     for p in files:
         m = re.match(r"^([^_\-\s]+)", p.stem)
@@ -66,6 +92,41 @@ def load_ranker(path: str | Path | None) -> dict | None:
     if "dims" not in d or "w_raw" not in d:
         return None
     return {"dims": list(d["dims"]), "w": [float(x) for x in d["w_raw"]], "gain": 1.5}
+
+
+def group_aspect_dispersion(paths: Sequence[Path]) -> float:
+    """组内宽高比的离散程度（标准差）。
+
+    只读图片头，不解码像素。这个量用来区分两种截然不同的数据形态：
+
+    * **连拍（burst）**：同一台相机连拍，所有帧宽高比完全一致 → 离散度≈0；
+    * **多样取景（crop）**：同一张原图裁成不同比例，宽高比各异 → 离散度 0.3+。
+
+    两者的最优排序策略正好相反：连拍看技术质量（谁更清晰、曝光更准），
+    多样取景看完整度（谁裁得更少）。用这个量自动选权重。
+    """
+    ars: list[float] = []
+    for p in paths:
+        try:
+            with Image.open(p) as im:
+                if im.height > 0:
+                    ars.append(im.width / im.height)
+        except Exception:  # noqa: BLE001
+            continue
+    if len(ars) < 2:
+        return 0.0
+    mu = sum(ars) / len(ars)
+    return float((sum((a - mu) ** 2 for a in ars) / len(ars)) ** 0.5)
+
+
+def detect_mode(groups: dict[str, list[Path]]) -> str:
+    """判断整批数据更像"连拍"还是"多样取景"。"""
+    disps = [group_aspect_dispersion(v) for v in groups.values() if len(v) >= 2]
+    if not disps:
+        return "burst"
+    disps.sort()
+    med = disps[len(disps) // 2]
+    return "crop" if med > 0.15 else "burst"
 
 
 def predict_groups(

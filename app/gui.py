@@ -32,7 +32,7 @@ else:
     ROOT = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(ROOT / "src"))
 
-from framepick.batch import load_ranker, load_weights, scan_groups  # noqa: E402
+from framepick.batch import detect_mode, load_ranker, load_weights, scan_groups  # noqa: E402
 from framepick.io_utils import load_image  # noqa: E402
 from framepick.pipeline import FramePick  # noqa: E402
 
@@ -45,8 +45,9 @@ ACCENT = "#1f4e79"
 BEST = "#c0392b"
 
 
-def _weights_path() -> Path | None:
-    for p in (ROOT / "weights" / "final_bt.json", ROOT.parent / "weights" / "final_bt.json"):
+def _weights_path(name: str = "final_bt.json") -> Path | None:
+    """weights 目录在源码树里，打包后则在 _MEIPASS/weights 下。"""
+    for p in (ROOT / "weights" / name, ROOT.parent / "weights" / name):
         if p.exists():
             return p
     return None
@@ -61,6 +62,7 @@ class App:
         self.root.configure(bg=BG)
 
         self.groups: dict[str, list[Path]] = {}
+        self.mode = "burst"
         self.results: list[dict] = []
         self.queue: queue.Queue = queue.Queue()
         self.worker: threading.Thread | None = None
@@ -154,7 +156,10 @@ class App:
         except Exception as exc:  # noqa: BLE001
             messagebox.showerror("读取失败", str(exc))
             return
-        self.dir_var.set(f"{d}   （{len(self.groups)} 组）")
+        # 连拍数据全部同比例，多样取景的组内宽高比各异 —— 自动判断该用哪套权重
+        self.mode = detect_mode(self.groups)
+        mode_txt = "多样取景" if self.mode == "crop" else "同机位连拍"
+        self.dir_var.set(f"{d}   （{len(self.groups)} 组 · {mode_txt}）")
         self.tree.delete(*self.tree.get_children())
         for name, paths in self.groups.items():
             self.tree.insert("", "end", iid=name, values=(name, len(paths), "—", "—"))
@@ -168,7 +173,7 @@ class App:
             return
         if self.worker and self.worker.is_alive():
             return
-        wp = _weights_path()
+        wp = _weights_path("crop_bt.json" if self.mode == "crop" else "final_bt.json")
         self.stop_flag.clear()
         self.results = []
         self.tree.delete(*self.tree.get_children())

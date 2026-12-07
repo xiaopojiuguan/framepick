@@ -114,9 +114,15 @@ def generate_candidates(
 
     def add(box: Box, aspect: float, scale: float, kind: str) -> None:
         x1, y1, x2, y2 = box
-        x1, y1 = max(0, min(w - 1, int(round(x1)))), max(0, min(h - 1, int(round(y1))))
-        x2, y2 = max(x1 + min_side, min(w, int(round(x2)))), max(y1 + min_side, min(h, int(round(y2))))
-        if x2 - x1 < min_side or y2 - y1 < min_side:
+        # 先把左上角压进「留得下最小边长」的范围，再扩右下角，否则 y1 贴近
+        # 底边时 y1 + min_side 会冲出图像（真实测试集里有 328x222 这类小图，
+        # 自建数据统一尺寸所以没暴露），积分图索引直接 IndexError
+        ms = min(min_side, w, h)
+        x1 = max(0, min(w - ms, int(round(x1))))
+        y1 = max(0, min(h - ms, int(round(y1))))
+        x2 = min(w, max(x1 + ms, int(round(x2))))
+        y2 = min(h, max(y1 + ms, int(round(y2))))
+        if x2 - x1 < 2 or y2 - y1 < 2:
             return
         area = (x2 - x1) * (y2 - y1)
         mass = _rect_sum(ii, x1, y1, x2, y2) / total_mass
