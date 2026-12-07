@@ -7,7 +7,7 @@
     02_可执行文件/      FramePick.exe
     03_分工报告/        分工报告.pdf、commit记录.txt
     04_报告/            智能选片_期末报告_....pdf
-    05_测试集B结果/     说明.txt、格式样例.csv
+    05_测试集结果/     说明.txt、格式样例.csv
     06_课堂展示/        智能选片_课堂展示_....pptx
 
     python scripts/make_submission.py
@@ -86,7 +86,7 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     d1, d2, d3 = OUT / "01_源代码", OUT / "02_可执行文件", OUT / "03_分工报告"
-    d4, d5, d6 = OUT / "04_报告", OUT / "05_测试集B结果", OUT / "06_课堂展示"
+    d4, d5, d6 = OUT / "04_报告", OUT / "05_测试集结果", OUT / "06_课堂展示"
     for d in (d1, d2, d3, d4, d5, d6):
         d.mkdir(parents=True)
 
