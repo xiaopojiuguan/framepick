@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
   <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
-  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">09 / 交付</text>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">10 / 交付</text>
   <text x="80" y="126" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">交付与结论</text>
   <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
 
-  <text x="80" y="248" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="64" font-weight="700" fill="#FFB020">1.000</text>
-  <text x="80" y="286" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">受控测试集 Top-1</text>
+  <text x="80" y="248" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="64" font-weight="700" fill="#FFB020">0.850</text>
+  <text x="80" y="286" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">测试集 A · 与真值一致</text>
 
   <text x="480" y="268" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="64" font-weight="700" fill="#E9F0F7">1 s</text>
   <text x="480" y="306" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#93A6B8">单张处理 · 一组 8 张约 8.5 s</text>
@@ -41,7 +41,7 @@
   <g transform="translate(680, 450)" fill="#4CC2FF">
     <path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-1.293 5.953a1 1 0 0 0 -1.32 -.083l-.094 .083l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.403 1.403l.083 .094l2 2l.094 .083a1 1 0 0 0 1.226 0l.094 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" />
   </g>
-  <text x="718" y="470" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="21" fill="#E9F0F7">weights/final_bt.json —— 7 个权重</text>
+  <text x="718" y="470" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="21" fill="#E9F0F7">weights/*.json —— 两套权重，共 15 个</text>
   <!-- icon: tabler-filled/circle-check -->
   <g transform="translate(680, 492)" fill="#4CC2FF">
     <path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-1.293 5.953a1 1 0 0 0 -1.32 -.083l-.094 .083l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.403 1.403l.083 .094l2 2l.094 .083a1 1 0 0 0 1.226 0l.094 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z" />
@@ -50,8 +50,8 @@
 
   <rect x="80" y="546" width="1120" height="86" fill="#182330" stroke="#FFB020" stroke-width="1"/>
   <text x="108" y="584" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="22" font-weight="700" fill="#FFB020">结论</text>
-  <text x="108" y="616" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="21" fill="#E9F0F7">连拍选片的瓶颈在“相对化”而不是“评美”：7 个参数已吃掉受控数据，剩下的差距要靠主体区域对齐比较。</text>
+  <text x="108" y="616" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="21" fill="#E9F0F7">选片没有统一的“美”：连拍比锐度，多裁剪比视野 —— 15 个参数，无神经网络。</text>
 
   <text x="80" y="686" font-family="Consolas, 'Courier New', monospace" font-size="17" fill="#4CC2FF">github.com/xiaopojiuguan/framepick</text>
-  <text x="1200" y="686" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">10</text>
+  <text x="1200" y="686" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">11</text>
 </svg>

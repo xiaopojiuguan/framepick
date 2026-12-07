@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">07 / 发现</text>
+  <text x="80" y="124" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">拿到真值后，先看清测试集长什么样</text>
+  <text x="80" y="162" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#93A6B8">SIFT + RANSAC 单应矩阵：剪切分量 0、透视项 ~1e-6 —— 候选与真值是同一画面的不同取景，视野占真值 65%～100%</text>
+
+  <image href="../images/testA_gt.png" x="80" y="186" width="404" height="180" preserveAspectRatio="none"/>
+  <image href="../images/testA_best.png" x="522" y="186" width="320" height="180" preserveAspectRatio="none"/>
+  <image href="../images/testA_sharp.png" x="880" y="186" width="320" height="180" preserveAspectRatio="none"/>
+
+  <text x="80" y="396" font-family="Consolas, 'Courier New', monospace" font-size="17" fill="#93A6B8">GT.jpg　真值</text>
+  <text x="522" y="396" font-family="Consolas, 'Courier New', monospace" font-size="17" fill="#4CC2FF">07.png　视野 97.5%　锐度 0.58</text>
+  <text x="880" y="396" font-family="Consolas, 'Courier New', monospace" font-size="17" fill="#FFB020">04.png　视野 69.0%　锐度 1.00</text>
+
+  <line x1="80" y1="424" x2="1200" y2="424" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="472" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#E9F0F7">① 差异全在取景，不在画质。把连拍权重直接搬过来，Top-1 只剩 0.25，而且是系统性选反。</text>
+  <text x="80" y="516" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#E9F0F7">② 视野与锐度反着走（Spearman −0.256）：裁得越紧，中心块拉普拉斯能量越高，锐度成了裁剪程度的代理变量。</text>
+  <text x="80" y="560" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#E9F0F7">③ 新增 rel_area（与视野正相关 +0.894）主导、quality 只做弱否决；再按组内宽高比离散度自动切换两套权重。</text>
+
+  <rect x="80" y="592" width="1120" height="56" fill="#182330" stroke="#4CC2FF" stroke-width="1"/>
+  <text x="108" y="628" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="21" font-weight="700" fill="#4CC2FF">跨取景选片，信号是“视野”，不是“锐度”—— 这一条换来了 Top-1 从 0.25 到 0.85。</text>
+
+  <text x="80" y="690" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="690" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">08</text>
+</svg>

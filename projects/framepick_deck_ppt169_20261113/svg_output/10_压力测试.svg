@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
   <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
-  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">08 / 压力测试</text>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">09 / 压力测试</text>
   <text x="80" y="126" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">压力测试：亚像素差异下的失败</text>
   <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
 
@@ -30,5 +30,5 @@
   <text x="548" y="634" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">这一档才是真实连拍的常态：所以不把 easy 的 100% 当成结论。</text>
 
   <text x="80" y="700" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
-  <text x="1200" y="700" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">09</text>
+  <text x="1200" y="700" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">10</text>
 </svg>

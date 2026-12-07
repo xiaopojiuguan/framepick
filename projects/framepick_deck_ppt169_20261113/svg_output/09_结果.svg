@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">08 / 结果</text>
+  <text x="80" y="124" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">结果：三套数据上的一致率</text>
+  <line x1="80" y1="150" x2="1200" y2="150" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="238" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#FFB020">0.850</text>
+  <text x="80" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#93A6B8">测试集 A · 与真值一致</text>
+
+  <text x="380" y="238" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#E9F0F7">0.950</text>
+  <text x="380" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#93A6B8">测试集 A · Top-3 命中</text>
+
+  <text x="680" y="238" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#E9F0F7">1.000</text>
+  <text x="680" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#93A6B8">自建受控集 · Top-1</text>
+
+  <text x="980" y="238" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#E9F0F7">0.600</text>
+  <text x="980" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#93A6B8">压力测试 · Top-1</text>
+
+  <line x1="80" y1="300" x2="1200" y2="300" stroke="#22303D" stroke-width="1"/>
+
+  <image href="../images/eval_bars.png" x="190" y="318" width="900" height="268" preserveAspectRatio="xMidYMid meet"/>
+
+  <text x="640" y="616" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#93A6B8" text-anchor="middle">自建测试集 8 组消融：仅构图 0.111 低于随机 0.222 —— 同场景内构图几乎不变，组内是噪声而非证据。</text>
+
+  <text x="80" y="690" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="690" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">09</text>
+</svg>
