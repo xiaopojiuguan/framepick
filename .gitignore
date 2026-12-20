@@ -21,6 +21,9 @@ outputs/*
 !outputs/final/
 !outputs/final/*.json
 !outputs/final/*.csv
+# 测试集 B 的提交与明细（小体积，随仓库一起交付）
+!outputs/testB/
+!outputs/testB/*.csv
 
 # PPT 工程的中间产物（设计规格、SVG 源、讲稿仍入库）
 projects/**/backup/

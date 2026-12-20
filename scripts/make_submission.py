@@ -110,12 +110,15 @@ def main() -> int:
         d4 / f"{NAME}_期末报告_蒋锦宏_张满_章丞轩.pdf",
     )
 
-    # 5 测试集结果：A 已跑、B 待发布，附输出格式样例
+    # 5 测试集结果：A 已跑、B 的 submission.csv 已生成，附输出格式样例
     shutil.copy2(ROOT / "docs" / "提交说明_测试集.txt", d5 / "说明.txt")
     pairs = (
         ("outputs/final/testA_result.csv", "测试集A_选片结果.csv"),
         ("outputs/final/testA_gt_check.csv", "测试集A_一致性检查.csv"),
         ("outputs/final/testB_sample20.csv", "格式样例_自建数据.csv"),
+        ("outputs/testB/submission.csv", "submission.csv"),
+        ("outputs/testB/testB_排序明细.csv", "testB_排序明细.csv"),
+        ("outputs/testB/测试集B_系统选片结果.csv", "测试集B_系统选片结果.csv"),
     )
     for src, dst in pairs:
         p = ROOT / src
