@@ -40,14 +40,18 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 组（调试用）")
     ap.add_argument(
         "--exclude", action="append", default=[], metavar="PAT",
-        help="排除文件的 fnmatch 模式，可重复（如 --exclude 'GT.*'）。"
-             "主干名恰好为 GT 的图片总是被排除",
+        help="排除文件的 fnmatch 模式，可重复（如 --exclude 'GT.*'）",
+    )
+    ap.add_argument(
+        "--exclude-gt", action="store_true",
+        help="不把 GT.jpg（老师标注真值）当候选；做测试集 A 一致性评测时使用",
     )
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
     t0 = time.time()
-    groups = scan_groups(args.input, exclude=tuple(args.exclude))
+    exclude = list(args.exclude) + (["GT.*", "GT"] if args.exclude_gt else [])
+    groups = scan_groups(args.input, exclude=tuple(exclude))
     if args.limit:
         groups = dict(list(groups.items())[: args.limit])
     print(f"[scan] {len(groups)} 组，{sum(len(v) for v in groups.values())} 张")

@@ -62,6 +62,7 @@ class App:
         self.root.configure(bg=BG)
 
         self.groups: dict[str, list[Path]] = {}
+        self.dir = ""
         self.mode = "burst"
         self.results: list[dict] = []
         self.queue: queue.Queue = queue.Queue()
@@ -103,6 +104,9 @@ class App:
         bar = ttk.Frame(self.root, padding=(14, 0, 14, 8))
         bar.pack(fill="x")
         ttk.Button(bar, text="选择目录…", command=self.on_pick_dir).pack(side="left")
+        self.exclude_gt = tk.BooleanVar(value=False)
+        ttk.Checkbutton(bar, text="排除 GT 真值图", variable=self.exclude_gt,
+                        command=self._rescan).pack(side="left", padx=(10, 0))
         self.dir_var = tk.StringVar(value="尚未选择目录")
         ttk.Label(bar, textvariable=self.dir_var, style="Sub.TLabel").pack(side="left", padx=10)
         self.btn_run = ttk.Button(bar, text="开始选片", style="Accent.TButton", command=self.on_run)
@@ -151,15 +155,23 @@ class App:
         d = filedialog.askdirectory(title="选择测试集目录（每组一个子文件夹）")
         if not d:
             return
+        self.dir = d
+        self._rescan()
+
+    def _rescan(self) -> None:
+        """重新扫描目录；``排除 GT 真值图`` 勾选时把 GT 当参考图排除。"""
+        if not self.dir:
+            return
         try:
-            self.groups = scan_groups(d)
+            groups = scan_groups(self.dir, exclude=("GT.*", "GT") if self.exclude_gt.get() else ())
         except Exception as exc:  # noqa: BLE001
             messagebox.showerror("读取失败", str(exc))
             return
+        self.groups = groups
         # 连拍数据全部同比例，多样取景的组内宽高比各异 —— 自动判断该用哪套权重
         self.mode = detect_mode(self.groups)
         mode_txt = "多样取景" if self.mode == "crop" else "同机位连拍"
-        self.dir_var.set(f"{d}   （{len(self.groups)} 组 · {mode_txt}）")
+        self.dir_var.set(f"{self.dir}   （{len(self.groups)} 组 · {mode_txt}）")
         self.tree.delete(*self.tree.get_children())
         for name, paths in self.groups.items():
             self.tree.insert("", "end", iid=name, values=(name, len(paths), "—", "—"))

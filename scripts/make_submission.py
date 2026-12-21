@@ -130,6 +130,9 @@ def main() -> int:
         ROOT / "docs" / "期末展示.pptx",
         d6 / f"{NAME}_课堂展示_蒋锦宏_张满_章丞轩.pptx",
     )
+    pdf_backup = ROOT / "docs" / "期末展示.pdf"
+    if pdf_backup.exists():
+        shutil.copy2(pdf_backup, d6 / f"{NAME}_课堂展示_蒋锦宏_张满_章丞轩_备份.pdf")
 
     print(f"源代码：{n} 个文件，{size / 1024 / 1024:.1f} MB")
     print(f"输出目录：{OUT}")

@@ -9,7 +9,7 @@
 | 交付 | 位置 |
 | --- | --- |
 | 可执行文件（双击即用，无需 Python） | [`dist/FramePick.exe`](dist/) — 用 `python packaging/build_exe.py` 重新打包 |
-| 批量选片 CLI（测试集 A/B 通用） | `python scripts/predict.py --input <组目录> --out result.csv` |
+| 批量选片 CLI（测试集 A/B 通用） | `python scripts/predict.py --input <组目录> --out result.csv`（默认包含 GT.jpg；评测时加 `--exclude-gt`） |
 | 期末报告 PDF | [`docs/期末报告.pdf`](docs/期末报告.pdf) |
 | 课堂展示 PPT | [`docs/期末展示.pptx`](docs/期末展示.pptx) |
 | 训练好的权重（7 个参数） | `weights/final_bt.json` |

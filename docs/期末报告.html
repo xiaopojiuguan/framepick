@@ -555,6 +555,7 @@ img { max-width: 100%; height: auto; }
 <pre><code class="language-bash">python scripts/predict.py --input 测试集B --out 测试集B_选片结果.csv
 </code></pre>
 <p>输出 CSV 的每一行是 <code>group,image_id,rank,utility,reason</code>，每组 <code>rank=1</code> 的那行即选片结果。这条通道与 GUI 用的是同一套代码，因此"GUI 里看到的结果"和"提交的 CSV"必然一致。</p>
+<p>目录扫描默认把组内<strong>所有图片</strong>都当候选，包括课程测试集里的 <code>GT.jpg</code>——它和数字命名的候选一起出现在列表与排名里，避免“老师标注的最优图被系统自动省略”。做 §5.4 的评测对比（GT 只当参考、不参赛）时，用 <code>--exclude-gt</code> 排除 GT，或 <code>--exclude 'GT.*'</code>；GUI 顶栏也提供同名的「排除 GT 真值图」勾选项（默认不勾）。提交的测试集 A 结果即为 GT 作参考的评测口径。</p>
 <p>测试集 B 要求的 <code>submission.csv</code>（完整排序）由 <code>scripts/testB_submission.py</code> 生成：它先调用同一条 <code>predict.py</code> 通道拿到系统效用分（仅用于面积并列时破平），再按 §5.5 的配准实测面积排序。</p>
 <h3>6.4 性能与参数量</h3>
 <table>

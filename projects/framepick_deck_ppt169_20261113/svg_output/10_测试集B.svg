@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-page-role="content">
+  <rect x="0" y="0" width="1280" height="720" fill="#0A0F16"/>
+  <text x="80" y="70" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#4CC2FF" letter-spacing="3">09 / 测试集 B</text>
+  <text x="80" y="124" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="44" font-weight="700" fill="#E9F0F7">测试集 B：无真值，也给全部候选排完整序</text>
+  <text x="80" y="162" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" fill="#93A6B8">20 组 · 133 张 · 每组 2～11 张 —— 课程要求提交每组从好到差的完整排序 submission.csv</text>
+  <line x1="80" y1="184" x2="1200" y2="184" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="240" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#FFB020">20 / 133</text>
+  <text x="80" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="18" fill="#93A6B8">组 / 候选张数 · 全部排序</text>
+
+  <text x="500" y="240" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#E9F0F7">904 对</text>
+  <text x="500" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="18" fill="#93A6B8">组内两两单应 · 全部配准成功</text>
+
+  <text x="900" y="240" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="48" font-weight="700" fill="#E9F0F7">18 / 20</text>
+  <text x="900" y="272" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="18" fill="#93A6B8">与系统首选一致 · 仅 2 组不同</text>
+
+  <line x1="80" y1="300" x2="1200" y2="300" stroke="#22303D" stroke-width="1"/>
+
+  <text x="80" y="344" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="23" font-weight="700" fill="#4CC2FF">做法：几何量测，逐张可复核</text>
+
+  <text x="80" y="390" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">① 两两 SIFT + RANSAC：剪切 / 透视项 &lt; 0.02，面积比 0.994～1.008</text>
+  <text x="112" y="420" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="17" fill="#93A6B8">与 A 同源构造：候选都是同一张源图的裁剪，且没有经过重缩放</text>
+
+  <text x="80" y="466" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">② 映射到源图坐标系，按实际保留的视野面积从大到小排序</text>
+  <text x="112" y="496" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="17" fill="#93A6B8">面积差 &lt; 0.1% 用系统质量分破平（仅 B12 / B14 / B19 的个别名次）</text>
+
+  <text x="80" y="542" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" fill="#E9F0F7">③ 与系统 Top-1 一致 18/20；仅 B09、B16 改取面积更大者</text>
+  <text x="112" y="572" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="17" fill="#93A6B8">两组面积差仅 2.8% / 3.1%；A 上回测纯面积排序 Top-1 17/20、Top-3 20/20</text>
+
+  <rect x="800" y="330" width="400" height="234" fill="#111922" stroke="#22303D" stroke-width="1"/>
+  <text x="824" y="362" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="19" font-weight="700" fill="#4CC2FF">B09 · 组内视野面积</text>
+
+  <text x="824" y="404" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#FFB020">07.png</text>
+  <rect x="908" y="388" width="197" height="18" fill="#FFB020" fill-opacity="0.48"/>
+  <text x="1178" y="404" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#FFB020" text-anchor="end">0.658</text>
+
+  <text x="824" y="448" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#93A6B8">05.png</text>
+  <rect x="908" y="432" width="192" height="18" fill="#4CC2FF" fill-opacity="0.32"/>
+  <text x="1178" y="448" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">0.640</text>
+
+  <text x="824" y="492" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#93A6B8">01.png</text>
+  <rect x="908" y="476" width="177" height="18" fill="#4CC2FF" fill-opacity="0.16"/>
+  <text x="1178" y="492" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">0.591</text>
+
+  <text x="824" y="540" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">系统首选 05 → 提交取 07（+2.8% 视野）</text>
+
+  <rect x="80" y="606" width="1120" height="54" fill="#182330" stroke="#4CC2FF" stroke-width="1"/>
+  <text x="108" y="640" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="20" font-weight="700" fill="#4CC2FF">没有真值时，视野面积是可直接量测的代理：几何可验证，且换来了可复核的完整排序。</text>
+
+  <text x="80" y="690" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="16" fill="#93A6B8">FramePick · 机器视觉 2026 期末</text>
+  <text x="1200" y="690" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#93A6B8" text-anchor="end">10</text>
+</svg>

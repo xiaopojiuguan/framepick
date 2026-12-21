@@ -36,14 +36,13 @@ def _images_in(d: Path) -> list[Path]:
 
 
 def _is_label_file(p: Path, exclude: Sequence[str] = ()) -> bool:
-    """判断是不是"标签文件"而不是候选照片。
+    """按用户传入的 fnmatch 模式排除文件（默认不排除任何图片）。
 
-    测试集常把真值图直接放进组目录（``GT.jpg``），它不能参与选片，否则等于
-    让答案自己参赛。这里默认排除文件主干恰好是 ``GT`` 的图片（``GT.jpg`` /
-    ``gt.png``），额外的模式用 ``exclude`` 传 fnmatch 通配符。
+    课程测试集会放一张 ``GT.jpg`` 作为老师标注的真值。早期版本在扫描时
+    无条件把主干名为 ``GT`` 的图跳过，导致界面上看不到也选不到这张真值；
+    现在默认把它当普通候选一并参与选片，只有显式传入 ``exclude``（如
+    ``("GT.*",)`` 或命令行 ``--exclude-gt``）时才排除。
     """
-    if p.stem.upper() == "GT":
-        return True
     return any(fnmatch.fnmatch(p.name.lower(), pat.lower()) for pat in exclude)
 
 
@@ -52,6 +51,7 @@ def scan_groups(
 ) -> dict[str, list[Path]]:
     """扫描目录，返回 {组名: [图片路径...]}。
 
+    默认收录目录内所有图片（包括课程测试集里的 ``GT.jpg`` 真值图）；
     ``exclude`` 收 fnmatch 通配符（如 ``("GT.*", "*_ref.jpg")``），可重复传。
     """
     root = Path(root)
