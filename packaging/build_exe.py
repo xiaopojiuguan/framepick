@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -43,9 +44,39 @@ EXCLUDES = [
 ]
 
 
+def _tk_dlls() -> list[Path]:
+    """Anaconda 把 Tcl/Tk 的 DLL 放在 Library/bin，PyInstaller 的 tkinter hook
+    只收集了 _tkinter.pyd 与 tcl/tk 脚本数据，没把 ``tcl86t.dll`` / ``tk86t.dll``
+    跟进包，导致换一台没装 Anaconda 的机器就报
+    ``DLL load failed while importing _tkinter``。这里显式找出来，用
+    ``--add-binary`` 打到 bundle 根目录。
+    """
+    base = Path(sys.base_prefix)
+    candidates = [
+        base / "Library" / "bin",
+        base / "DLLs",
+        base,
+    ]
+    found: list[Path] = []
+    names = ("tcl86t.dll", "tk86t.dll", "tcl8t.dll", "tk8t.dll")
+    for d in candidates:
+        if not d.is_dir():
+            continue
+        for name in names:
+            p = d / name
+            if p.exists() and p not in found:
+                found.append(p)
+    return found
+
+
 def main() -> None:
     if not (ROOT / "weights" / "final_bt.json").exists():
         print("[warn] 没有 weights/final_bt.json，打包后会用内置冷启动权重")
+
+    tk_dlls = _tk_dlls()
+    if not tk_dlls:
+        raise SystemExit("找不到 Tcl/Tk 运行库（tcl86t.dll / tk86t.dll），无法打包 GUI")
+    print("[tk  ]", [p.name for p in tk_dlls])
 
     args = [
         sys.executable, "-m", "PyInstaller",
@@ -58,11 +89,22 @@ def main() -> None:
         "--workpath", str(BUILD),
         "--specpath", str(BUILD),
     ]
+    sep = ";" if sys.platform == "win32" else ":"
+    for dll in tk_dlls:
+        args += ["--add-binary", f"{dll}{sep}."]
     for mod in EXCLUDES:
         args += ["--exclude-module", mod]
     args.append(str(ROOT / "app" / "gui.py"))
     print("[build]", " ".join(args[:8]), "...")
-    subprocess.run(args, check=True, cwd=ROOT)
+    # 关键：Anaconda 的运行时 DLL（tcl86t/tk86t、tiff/openjp2/libjpeg、zlib、
+    # libcrypto 等）都在 <base>/Library/bin，而直接调 python.exe 时它不在 PATH 里。
+    # PyInstaller 的二进制依赖分析靠 PATH 找 DLL，缺了这些目录就会出现
+    # “exe 在本机能跑/或直接报 DLL load failed”——所以先从 PATH 头部补上。
+    base = Path(sys.base_prefix)
+    env = os.environ.copy()
+    extra = [base / "Library" / "bin", base / "DLLs", base, base / "Scripts"]
+    env["PATH"] = os.pathsep.join([str(p) for p in extra if p.exists()]) + os.pathsep + env.get("PATH", "")
+    subprocess.run(args, check=True, cwd=ROOT, env=env)
 
     exe = DIST / ("FramePick.exe" if sys.platform == "win32" else "FramePick")
     if exe.exists():
